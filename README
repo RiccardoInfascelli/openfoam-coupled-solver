@@ -1,0 +1,33 @@
+in $FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C:87
+
+        return solveCoupled(solverControls);
+        
+
+<Type> : scalar, vector
+ 
+ SolverPerformance<Type> solveCoupled(const dictionary&);
+ 
+ 
+-------------- 
+ 
+In $FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C:237
+ 
+     LduMatrix<Type, scalar, scalar> coupledMatrix(psi.mesh());
+
+
+---------------
+
+TODO:
+
+1) MATRIX ASSEMBLY for pU ---> library
+
+2) IMPLICIT pressure gradient -> library
+
+3) coupled solution ---> solver level
+
+4) tutorial test case: incompressible, laminar cavity case.
+
+
+
+
+
