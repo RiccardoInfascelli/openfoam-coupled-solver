@@ -41,7 +41,7 @@ template<class Cmpt>
 template<class Cmpt2>
 inline Foam::VectorUp<Cmpt>::VectorUp
 (
-    const VectorUpSpace<VectorUp<Cmpt2>, Cmpt2, 4>& vs
+    const VectorSpace<VectorUp<Cmpt2>, Cmpt2, 4>& vs
 )
 :
     VectorUp::vsType(vs)

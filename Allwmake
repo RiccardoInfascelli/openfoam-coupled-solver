@@ -5,4 +5,4 @@ cd ${0%/*} || exit 1 # Run from this directory
 
 (cd wmake/src && make)
 
-wmake $targetType src
+src/Allwmake $targetType $*

@@ -3,10 +3,8 @@ cd ${0%/*} || exit 1 # Run from this directory
 
 . $WM_PROJECT_DIR/wmake/scripts/AllwmakeParseArguments
 
-(cd wmake/src && make)
-
 wmake $targetType test
-wmake $targetType Vector2D
-wmake $targetType VectorSpace
-wmake $targetType VectorUp
-wmake $targetType Vector
+#wmake $targetType Vector2D
+#wmake $targetType VectorSpace
+#wmake $targetType VectorUp
+#wmake $targetType Vector
