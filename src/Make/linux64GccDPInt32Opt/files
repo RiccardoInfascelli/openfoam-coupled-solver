@@ -1,0 +1,3 @@
+SOURCE += main.C
+
+LIB = $(FOAM_LIBBIN)/main_lib

@@ -1,0 +1,2 @@
+vectorVar.C
+LIB = $(FOAM_USER_LIBBIN)/libVector

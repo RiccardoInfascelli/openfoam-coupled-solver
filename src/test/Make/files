@@ -1,0 +1,3 @@
+test.H
+
+LIB = $(FOAM_LIBBIN)/test

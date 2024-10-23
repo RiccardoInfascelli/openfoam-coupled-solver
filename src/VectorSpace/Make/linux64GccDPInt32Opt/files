@@ -1,0 +1,3 @@
+SOURCE += VectorSpace.C
+
+LIB = $(FOAM_LIBBIN)/VectorSpace

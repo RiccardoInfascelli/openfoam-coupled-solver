@@ -1,3 +1,36 @@
+# Compilation tutorial
+
+## Project Structure
+The repository ` aeroHPCgroupB ` is assumed to be placed in the `/home/student/OpenFOAM/` directory.
+You should have something like this:
+/home/student/OpenFOAM/aeroHPCgroupB/
+  ├── Allwmake
+  ├── COPYING
+  ├── README
+  ├── README.org
+  ├── applications
+  ├── bin
+  ├── doc
+  ├── etc
+  ├── platforms
+  ├── run
+  ├── src
+  ├── tutorials
+  └── wmake
+
+## Where to create new files
+New header files should be written in the ` src/ ` directory.
+New cpp files should be written in the ` src/ ` directoty. 
+
+## How to compile
+```console
+
+```
+
+
+
+# Notes:
+
 in $FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C:87
 
         return solveCoupled(solverControls);
