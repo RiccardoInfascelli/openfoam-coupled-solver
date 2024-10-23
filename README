@@ -19,8 +19,11 @@ You should have something like this:
   └── wmake
 
 ## Where to create new files
-New header files should be written in the ` src/ ` directory.
-New cpp files should be written in the ` src/ ` directoty. 
+New files should be written in subdirectories in the ` src/` directory and have their own Make directory.
+See `src/test` for an example. 
+For each new directory in `src`, the Allwmake in ` src` should include (for test directory example)
+
+` wmake $targetType test`
 
 ## How to compile
 In the main repo folder run:
