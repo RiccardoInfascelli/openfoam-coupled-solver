@@ -23,8 +23,9 @@ New header files should be written in the ` src/ ` directory.
 New cpp files should be written in the ` src/ ` directoty. 
 
 ## How to compile
+In the main repo folder run:
 ```console
-
+./Allwmake
 ```
 
 
