@@ -2,7 +2,8 @@ EXE_INC = \
     -I$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude \
     -I$(WM_PROJECT_DIR)/src/OSspecific/POSIX/lnInclude \
     -I$(WM_PROJECT_DIR)/src/finiteVolume/lnInclude \
-    -I/home/andrea/OpenFOAM/andrea-12/run/src/Vector2D/lnInclude 
+    -I$(HOME)/$(WM_PROJECT)/aeroHPCgroupB/src/Vector2D/lnInclude
+    #-I/home/andrea/OpenFOAM/andrea-12/run/src/Vector2D/lnInclude 
 
 LIB_LIBS = \
     -lfiniteVolume \
