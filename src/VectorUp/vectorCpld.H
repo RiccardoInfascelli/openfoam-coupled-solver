@@ -7,11 +7,12 @@
 
 namespace Foam
 {
-    typedef VectorCpld<scalar> vectorCpld;
+    template <class... Args>
+    using vectorCpld = VectorCpld<scalar, Args...> ;
 
     //- Data associated with vector2D type are contiguous
-    template <>
-    inline bool contiguous<vectorCpld>() { return true; }
+    template <class... Args>
+    inline bool contiguous<vectorCpld<<Args...>>() { return true; }
 
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 

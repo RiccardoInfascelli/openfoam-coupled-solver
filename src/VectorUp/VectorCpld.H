@@ -112,21 +112,21 @@ namespace Foam
         inline const VectorCpld<Cmpt, Args...> &centre(
             const Foam::List<VectorCpld<Cmpt, Args...>> &) const;
     };
-
+/*
     template <class Cmpt>
     class typeOfRank<Cmpt, 1>
     {
     public:
-        typedef VectorCpld<Cmpt> type;
+        typedef VectorCpld<Cmpt, Args...> type;
     };
 
     template <class Cmpt>
     class symmTypeOfRank<Cmpt, 1>
     {
     public:
-        typedef VectorCpld<Cmpt> type;
+        typedef VectorCpld<Cmpt, Args...> type;
     };
-
+*/
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 } // End namespace Foam
