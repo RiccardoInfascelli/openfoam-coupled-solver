@@ -3,7 +3,7 @@
 
 #include "scalar.H"
 #include "VectorCpld.H"
-#include "contiguos.H"
+#include "contiguous.H"
 
 namespace Foam
 {

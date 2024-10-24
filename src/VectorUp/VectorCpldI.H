@@ -26,11 +26,6 @@ License
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 template <class Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld()
-{
-}
-
-template <class Cmpt, typename... Args>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Foam::zero)
     : VectorCpld::vsType(Zero)
 {
@@ -39,13 +34,14 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Foam::zero)
 template <class Cmpt, typename... Args>
 template <class Cmpt2>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(
-    const VectorSpace<VectorCpld<Cmpt2>, Cmpt2, nComponents> &vs)
+    const VectorSpace<VectorCpld<Cmpt2, Args...>, Cmpt2, sizeof...(Args)> &vs)
     : VectorCpld::vsType(vs)
 {
 }
 
+// Deals with the case of 0 compoenents
 template <typename Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Cmpt &...components)
+inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
 {
     static_assert(sizeof...(components) == nComponents, "Incorrect number of components.");
     std::size_t i = 0;

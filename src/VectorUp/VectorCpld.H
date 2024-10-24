@@ -77,18 +77,15 @@ namespace Foam
 
         // Constructors
 
-        //- Construct null
-        inline VectorCpld();
-
         //- Construct initialised to zero
         inline VectorCpld(const Foam::zero);
 
         //- Construct given VectorSpace of the same rank
         template <class Cmpt2>
-        inline VectorCpld(const VectorSpace<VectorCpld<Cmpt2>, Cmpt2, sizeof...(Args)> &);
+        inline VectorCpld(const VectorSpace<VectorCpld<Cmpt2, Args...>, Cmpt2, sizeof...(Args)> &);
 
         //- Construct given an arbitrary number of components
-        inline VectorCpld(const Args &...);
+        inline VectorCpld(const Args &... components);
 
         //- Construct from Istream
         inline VectorCpld(Istream &);
@@ -112,8 +109,8 @@ namespace Foam
         Cmpt &get();
 
         //- Return *this (used for point which is a typedef to VectorCpld<scalar>.
-        inline const VectorCpld<Cmpt> &centre(
-            const Foam::List<VectorCpld<Cmpt>> &) const;
+        inline const VectorCpld<Cmpt, Args...> &centre(
+            const Foam::List<VectorCpld<Cmpt, Args...>> &) const;
     };
 
     template <class Cmpt>
