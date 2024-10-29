@@ -30,38 +30,40 @@
 
 // * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
 
-template <>
-const char *const Foam::vectorCpld::vsType::typeName = "vectorCpld";
+template <class... Args>
+const char *const Foam::vectorCpld<Args...>::vsType::typeName = "vectorCpld";
 
-// template <>
-// const char *const Foam::vectorCpld::vsType::componentNames[] = {"x", "y"};
+// Define component names array if needed
+// Uncomment and modify if you need specific component names
+// template <class... Args>
+// const char *const Foam::vectorCpld<Args...>::vsType::componentNames[] = {"x", "y", "z", "p"};
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::vsType::zero(
-    vectorCpld::uniform(0));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::zero(
+    Foam::vectorCpld<Args...>::uniform(0));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::one(
-    vectorCpld::uniform(1));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::one(
+    Foam::vectorCpld<Args...>::uniform(1));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::max(
-    vectorCpld::uniform(vGreat));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::max(
+    Foam::vectorCpld<Args...>::uniform(vGreat));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::min(
-    vectorCpld::uniform(-vGreat));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::min(
+    Foam::vectorCpld<Args...>::uniform(-vGreat));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::rootMax(
-    vectorCpld::uniform(rootVGreat));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::rootMax(
+    Foam::vectorCpld<Args...>::uniform(rootVGreat));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::rootMin(
-    vectorCpld::uniform(-rootVGreat));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::rootMin(
+    Foam::vectorCpld<Args...>::uniform(-rootVGreat));
 
-template <>
-const Foam::vectorCpld Foam::vectorCpld::vsType::nan(
-    vectorCpld::uniform(NaN));
+template <class... Args>
+const Foam::vectorCpld<Args...> Foam::vectorCpld<Args...>::vsType::nan(
+    Foam::vectorCpld<Args...>::uniform(NaN));
 
 // ************************************************************************* //
