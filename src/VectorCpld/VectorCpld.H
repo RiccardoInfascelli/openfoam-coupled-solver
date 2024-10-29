@@ -57,7 +57,7 @@ namespace Foam
 
     template <class Cmpt, class... Args>
     class VectorCpld
-        : public VectorSpace<VectorCpld<Cmpt>, Cmpt, sizeof...(Args)>
+        : public VectorSpace<VectorCpld<Cmpt, Args...>, Cmpt, sizeof...(Args)>
     {
 
     public:
@@ -90,6 +90,8 @@ namespace Foam
         //- Construct from Istream
         inline VectorCpld(Istream &);
 
+        inline VectorCpld();
+
         // Member Functions
 
         // Access
@@ -111,7 +113,16 @@ namespace Foam
         //- Return *this (used for point which is a typedef to VectorCpld<scalar>.
         inline const VectorCpld<Cmpt, Args...> &centre(
             const Foam::List<VectorCpld<Cmpt, Args...>> &) const;
+
+    
     };
+template <class Cmpt, class... Args>
+inline VectorCpld<Cmpt, Args...> operator*(
+    const VectorCpld<Cmpt, Args...>& lhs,
+    const VectorCpld<Cmpt, Args...>& rhs);  
+    // Friend function to define the multiplication operator
+
+
 /*
     template <class Cmpt>
     class typeOfRank<Cmpt, 1>

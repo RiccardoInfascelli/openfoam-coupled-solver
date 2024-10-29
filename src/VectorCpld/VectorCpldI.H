@@ -39,7 +39,7 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(
 {
 }
 
-// Deals with the case of 0 compoenents
+
 template <typename Cmpt, typename... Args>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
 {
@@ -47,6 +47,17 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
     std::size_t i = 0;
     ((this->v_[i++] = components), ...); // expression folding
 }
+
+template <typename Cmpt, typename... Args>
+inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld()
+{
+    // Initialize components to a default value (e.g., zero)
+    for (std::size_t i = 0; i < nComponents; ++i)
+    {
+        this->v_[i] = Cmpt(); // Default initialization, e.g., zero for numeric types
+    }
+}
+
 
 template <class Cmpt, typename... Args>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(Istream &is)
@@ -107,10 +118,25 @@ inline const Foam::VectorCpld<Cmpt, Args...> &Foam::VectorCpld<Cmpt, Args...>::c
     return *this;
 }
 
+
 // * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
 
-/*namespace Foam
+namespace Foam
 {
+    template <class Cmpt, typename... Args>
+    inline VectorCpld<Cmpt, Args...> operator*(
+    const VectorCpld<Cmpt, Args...>& lhs,
+    const VectorCpld<Cmpt, Args...>& rhs) 
+    {
+        VectorCpld<Cmpt, Args...> result;
+        for (std::size_t i = 0; i < VectorCpld<Cmpt, Args...>::nComponents; ++i)
+        {
+            result.get(i) = lhs.get(i) * rhs.get(i);
+        }
+        return result;
+    }
+   
+
 
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -122,8 +148,10 @@ inline const Foam::VectorCpld<Cmpt, Args...> &Foam::VectorCpld<Cmpt, Args...>::c
     // Missing innerproduct etc. functions
     ////////////////
 
+    
+
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 } // End namespace Foam
-*/
+
 // ************************************************************************* //
