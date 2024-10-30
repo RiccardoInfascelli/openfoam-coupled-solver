@@ -25,121 +25,81 @@ License
 
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
-template <class Cmpt, typename... Args>
-inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(const Foam::zero)
-    : CoupledVector::vsType(Zero)
+template <class... Args>
+inline Foam::CoupledVector<Args...>::CoupledVector()
+: 
+    v_()
 {}
 
-template <class Cmpt, typename... Args>
-template <class Cmpt2>
-inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector
-(
-    const VectorSpace<CoupledVector<Cmpt2, Args...>,
-    Cmpt2,
-    sizeof...(Args)> &vs
-)
+template <class... Args>
+inline Foam::CoupledVector<Args...>::CoupledVector(const Args &... components)
 :
-CoupledVector::vsType(vs)
+    v_(components...)
 {}
 
-
-template <typename Cmpt, typename... Args>
-inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(const Args &... components)
+template <class... Args>
+inline Foam::CoupledVector<Args...>::CoupledVector(Istream &is)
+:
+    v_()
 {
-    static_assert(sizeof...(components) == nComponents, "Incorrect number of components.");
-    std::size_t i = 0;
-    ((this->v_[i++] = components), ...); // expression folding
-}
-
-
-template <typename Cmpt, typename... Args>
-inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector()
-{
-    // Initialize components to a default value (e.g., zero)
-    for (std::size_t i = 0; i < nComponents; ++i)
-    {
-        // Default initialization, e.g., zero for numeric typesq
-        this->v_[i] = Cmpt(); 
-    }
-}
-
-
-template <class Cmpt, typename... Args>
-inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(Istream &is)
-    : CoupledVector::vsType(is)
-{
+    is >> v_;
 }
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
-template <typename Cmpt, typename... Args>
-inline const Cmpt &Foam::CoupledVector<Cmpt, Args...>::get(std::size_t index) const
-{
-    if (index >= nComponents)
-    {
-        throw std::out_of_range("Index out of range in CoupledVector.");
-    }
-    return this->v_[index];
-}
-
-template <typename Cmpt, typename... Args>
-inline Cmpt &Foam::CoupledVector<Cmpt, Args...>::get(std::size_t index)
-{
-    if (index >= nComponents)
-    {
-        throw std::out_of_range("Index out of range in CoupledVector.");
-    }
-    return this->v_[index];
-}
-
-template <typename Cmpt, typename... Args>
-inline auto Foam::CoupledVector<Cmpt, Args...>::names() -> decltype(componentNames)
-{
-    return componentNames;
-}
-
-template <typename Cmpt, typename... Args>
+template <class... Args>
 template <std::size_t Index>
-inline const Cmpt &Foam::CoupledVector<Cmpt, Args...>::get() const
+inline const auto &Foam::CoupledVector<Args...>::get() const
 {
-    static_assert(Index < nComponents, "Index out of range in CoupledVector.");
-    return this->v_[Index];
+    return v_[Index];
 }
 
-template <typename Cmpt, typename... Args>
+template <class... Args>
 template <std::size_t Index>
-inline Cmpt &Foam::CoupledVector<Cmpt, Args...>::get()
+inline auto &Foam::CoupledVector<Args...>::get()
 {
-    static_assert(Index < nComponents, "Index out of range in CoupledVector.");
-    return this->v_[Index];
+    return v_[Index];
 }
 
-// * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
-
-template <class Cmpt, typename... Args>
-inline const Foam::CoupledVector<Cmpt, Args...> &Foam::CoupledVector<Cmpt, Args...>::centre(
-    const Foam::List<CoupledVector<Cmpt, Args...>> &) const
-{
-    return *this;
-}
 
 
 // * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
 
-namespace Foam
+template <class... Args>
+inline const auto &Foam::CoupledVector<Args...>::operator[](std::size_t index) const
 {
-    template <class Cmpt, typename... Args>
-    inline CoupledVector<Cmpt, Args...> operator*(
-    const CoupledVector<Cmpt, Args...>& lhs,
-    const CoupledVector<Cmpt, Args...>& rhs) 
-    {
-        CoupledVector<Cmpt, Args...> result;
-        for (std::size_t i = 0; i < CoupledVector<Cmpt, Args...>::nComponents; ++i)
-        {
-            result.get(i) = lhs.get(i) * rhs.get(i);
-        }
-        return result;
-    }
-}   
+    return v_[index];
+}
+
+template <class... Args>
+inline auto &Foam::CoupledVector<Args...>::operator[](std::size_t index)
+{
+    return v_[index];
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator+=(const CoupledVector &rhs)
+{
+    v_ += rhs.v_;
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator-=(const CoupledVector &rhs)
+{
+    v_ -= rhs.v_;
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator*=(const scalar &rhs)
+{
+    v_ *= rhs;
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator/=(const scalar &rhs)
+{
+    v_ /= rhs;
+}
+
 
 // ************************************************************************* //

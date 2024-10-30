@@ -55,73 +55,74 @@ namespace Foam
                                Class CoupledVector Declaration
     \*---------------------------------------------------------------------------*/
 
-    template <class Cmpt, class... Args>
+    template <class... Args>
     class CoupledVector
-        : public VectorSpace<CoupledVector<Cmpt, Args...>, Cmpt, sizeof...(Args)>
     {
 
     public:
-        //- Equivalent type of labels used for valid component indexing
-        typedef CoupledVector<label> labelType;
 
-        // Member constants
+        std::tuple<Args...> v_;
 
-        //- Rank of Vector is 1
-        static const direction rank = 1;
+        //Static Member constants
 
-        // - Number of components
-        static const direction nComponents = sizeof...(Args);
+            //- Rank of Vector is 1
+            static const direction rank = 1;
 
-        //- Component naming using a tuple of strings for identication
-        static const std::tuple<Args...> componentNames;
+            // - Number of components
+            static const direction nComponents = sizeof...(Args);
+
+            // - Dimensionality of Space
+            static const direction dimension = nComponents;
+
+            // - CoupledVector is a column vector by default
+            static const direction mRows = nComponents;
+            static const direction nCols = 1;
+
 
         // Constructors
 
-        //- Construct initialised to zero
-        inline CoupledVector(const Foam::zero);
+            // - Default constructor
+            inline CoupledVector();
 
-        //- Construct given VectorSpace of the same rank
-        template <class Cmpt2>
-        inline CoupledVector(const VectorSpace<CoupledVector<Cmpt2, Args...>, Cmpt2, sizeof...(Args)> &);
+            // - Construct from a list of components
+            inline CoupledVector(const Args &... components);
 
-        //- Construct given an arbitrary number of components
-        inline CoupledVector(const Args &... components);
-
-        //- Construct from Istream
-        inline CoupledVector(Istream &);
-
-        inline CoupledVector();
+            // - Construct from Istream
+            inline CoupledVector(Istream &is);
 
         // Member Functions
 
-        // Access
+            // - Access element with compile-time index (read-only)
+            template <std::size_t Index>
+            inline const auto &get() const;
 
-        //- Access elements by index
-        const Cmpt &get(std::size_t index) const;
-        Cmpt &get(std::size_t index);
+            // - Access element with compile-time index (read-write)
+            template <std::size_t Index>
+            inline auto &get();
 
-        //- Get the tuple of component names
-        auto names() -> decltype(componentNames);
+        // Member Operators
 
-        //- Get a specific component by name using a compile-time index
-        template <std::size_t Index>
-        const Cmpt &get() const;
+            // - Access element by index (read-only)
+            inline const auto &operator[](std::size_t index) const;
 
-        template <std::size_t Index>
-        Cmpt &get();
+            // - Access element by index (read-write)
+            inline auto &operator[](std::size_t index);
 
-        //- Return *this (used for point which is a typedef to CoupledVector<scalar>.
-        inline const CoupledVector<Cmpt, Args...> &centre(
-            const Foam::List<CoupledVector<Cmpt, Args...>> &) const;
+            // - Addition operator
+            inline void operator+=(const CoupledVector &rhs);
+
+            // - Subtraction operator
+            inline void operator-=(const CoupledVector &rhs);
+
+            // - Multiplication operator
+            inline void operator*=(const scalar &rhs);
+
+            // - Division operator
+            inline void operator/=(const scalar &rhs);
+
    
-    };
-template <class Cmpt, class... Args>
-inline CoupledVector<Cmpt, Args...> operator*(
-    const CoupledVector<Cmpt, Args...>& lhs,
-    const CoupledVector<Cmpt, Args...>& rhs);  
-    // Friend function to define the multiplication operator
+};
 
-// typedef CoupledVector<Cmpt> type;
 
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 

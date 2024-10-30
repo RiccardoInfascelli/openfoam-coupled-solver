@@ -8,8 +8,7 @@
 namespace Foam
 {
 
-template <class... Args>
-using coupledVector = CoupledVector<scalar, Args...> ;
+
 
 //- Data associated with vector2D type are contiguous
 // template <class... Args>
