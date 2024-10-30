@@ -30,10 +30,8 @@
 #
 #------------------------------------------------------------------------------
 
-github=$HOME/Documents/GITHUB
-
 # Set the OpenFOAM environment
-export AEROHPC_DIR=$github/aeroHPC
+export AEROHPC_DIR=$WM_PROJECT_INST_DIR_/aeroHPCgroupB
 
 #------------------------------------------------------------------------------
 
