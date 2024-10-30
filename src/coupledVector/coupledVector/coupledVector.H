@@ -1,19 +1,19 @@
-#ifndef vectorCpld_H
-#define vectorCpld_H
+#ifndef coupledVector_H
+#define coupledVector_H
 
 #include "scalar.H"
-#include "VectorCpld.H"
+#include "CoupledVector.H"
 #include "contiguous.H"
 
 namespace Foam
 {
 
 template <class... Args>
-using vectorCpld = VectorCpld<scalar, Args...> ;
+using coupledVector = CoupledVector<scalar, Args...> ;
 
 //- Data associated with vector2D type are contiguous
 // template <class... Args>
-// inline bool contiguous<vectorCpld<<Args...>>() { return true; }
+// inline bool contiguous<coupledVector<<Args...>>() { return true; }
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 

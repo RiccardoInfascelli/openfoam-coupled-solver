@@ -1,6 +1,6 @@
 #include "vector.H"
 #include "IOstreams.H"
-#include "VectorCpld.H"
+#include "CoupledVector.H"
 
 using namespace Foam;
 
@@ -13,8 +13,8 @@ int main()
 
     vector d(0.5, 0.5, 0.5);
     d /= mag(d);
-    VectorCpld<double,double,double, double> x(0.11, 0.11, 0.11); 
-    VectorCpld<double,double,double,double> y(0.2,0.2,0.2);
+    CoupledVector<double,double,double, double> x(0.11, 0.11, 0.11); 
+    CoupledVector<double,double,double,double> y(0.2,0.2,0.2);
     Info << "######### Custom Vector ############" << endl;
     Info << x << endl;
     Info << x.get(0) << endl;
@@ -26,10 +26,10 @@ int main()
     else
         Info << "x != y" << endl;
     Info << x * y << endl;
-    Info << VectorCpld<double,double,double,double>::dim << endl;
-    Info << VectorCpld<double,double,double,double>::rank << endl;
-    //Info << VectorCpld<double,double,double,double>::zero << endl;
-    //Info << VectorCpld<double,double,double,double>::one << endl;
+    Info << CoupledVector<double,double,double,double>::dim << endl;
+    Info << CoupledVector<double,double,double,double>::rank << endl;
+    //Info << CoupledVector<double,double,double,double>::zero << endl;
+    //Info << CoupledVector<double,double,double,double>::one << endl;
 
     Info << "##################################" << endl;
 

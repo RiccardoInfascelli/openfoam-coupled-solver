@@ -26,25 +26,25 @@ License
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 template <class Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Foam::zero)
-    : VectorCpld::vsType(Zero)
+inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(const Foam::zero)
+    : CoupledVector::vsType(Zero)
 {}
 
 template <class Cmpt, typename... Args>
 template <class Cmpt2>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld
+inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector
 (
-    const VectorSpace<VectorCpld<Cmpt2, Args...>,
+    const VectorSpace<CoupledVector<Cmpt2, Args...>,
     Cmpt2,
     sizeof...(Args)> &vs
 )
 :
-VectorCpld::vsType(vs)
+CoupledVector::vsType(vs)
 {}
 
 
 template <typename Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
+inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(const Args &... components)
 {
     static_assert(sizeof...(components) == nComponents, "Incorrect number of components.");
     std::size_t i = 0;
@@ -53,7 +53,7 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
 
 
 template <typename Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld()
+inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector()
 {
     // Initialize components to a default value (e.g., zero)
     for (std::size_t i = 0; i < nComponents; ++i)
@@ -65,60 +65,60 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld()
 
 
 template <class Cmpt, typename... Args>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(Istream &is)
-    : VectorCpld::vsType(is)
+inline Foam::CoupledVector<Cmpt, Args...>::CoupledVector(Istream &is)
+    : CoupledVector::vsType(is)
 {
 }
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 template <typename Cmpt, typename... Args>
-inline const Cmpt &Foam::VectorCpld<Cmpt, Args...>::get(std::size_t index) const
+inline const Cmpt &Foam::CoupledVector<Cmpt, Args...>::get(std::size_t index) const
 {
     if (index >= nComponents)
     {
-        throw std::out_of_range("Index out of range in VectorCpld.");
+        throw std::out_of_range("Index out of range in CoupledVector.");
     }
     return this->v_[index];
 }
 
 template <typename Cmpt, typename... Args>
-inline Cmpt &Foam::VectorCpld<Cmpt, Args...>::get(std::size_t index)
+inline Cmpt &Foam::CoupledVector<Cmpt, Args...>::get(std::size_t index)
 {
     if (index >= nComponents)
     {
-        throw std::out_of_range("Index out of range in VectorCpld.");
+        throw std::out_of_range("Index out of range in CoupledVector.");
     }
     return this->v_[index];
 }
 
 template <typename Cmpt, typename... Args>
-inline auto Foam::VectorCpld<Cmpt, Args...>::names() -> decltype(componentNames)
+inline auto Foam::CoupledVector<Cmpt, Args...>::names() -> decltype(componentNames)
 {
     return componentNames;
 }
 
 template <typename Cmpt, typename... Args>
 template <std::size_t Index>
-inline const Cmpt &Foam::VectorCpld<Cmpt, Args...>::get() const
+inline const Cmpt &Foam::CoupledVector<Cmpt, Args...>::get() const
 {
-    static_assert(Index < nComponents, "Index out of range in VectorCpld.");
+    static_assert(Index < nComponents, "Index out of range in CoupledVector.");
     return this->v_[Index];
 }
 
 template <typename Cmpt, typename... Args>
 template <std::size_t Index>
-inline Cmpt &Foam::VectorCpld<Cmpt, Args...>::get()
+inline Cmpt &Foam::CoupledVector<Cmpt, Args...>::get()
 {
-    static_assert(Index < nComponents, "Index out of range in VectorCpld.");
+    static_assert(Index < nComponents, "Index out of range in CoupledVector.");
     return this->v_[Index];
 }
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 template <class Cmpt, typename... Args>
-inline const Foam::VectorCpld<Cmpt, Args...> &Foam::VectorCpld<Cmpt, Args...>::centre(
-    const Foam::List<VectorCpld<Cmpt, Args...>> &) const
+inline const Foam::CoupledVector<Cmpt, Args...> &Foam::CoupledVector<Cmpt, Args...>::centre(
+    const Foam::List<CoupledVector<Cmpt, Args...>> &) const
 {
     return *this;
 }
@@ -129,12 +129,12 @@ inline const Foam::VectorCpld<Cmpt, Args...> &Foam::VectorCpld<Cmpt, Args...>::c
 namespace Foam
 {
     template <class Cmpt, typename... Args>
-    inline VectorCpld<Cmpt, Args...> operator*(
-    const VectorCpld<Cmpt, Args...>& lhs,
-    const VectorCpld<Cmpt, Args...>& rhs) 
+    inline CoupledVector<Cmpt, Args...> operator*(
+    const CoupledVector<Cmpt, Args...>& lhs,
+    const CoupledVector<Cmpt, Args...>& rhs) 
     {
-        VectorCpld<Cmpt, Args...> result;
-        for (std::size_t i = 0; i < VectorCpld<Cmpt, Args...>::nComponents; ++i)
+        CoupledVector<Cmpt, Args...> result;
+        for (std::size_t i = 0; i < CoupledVector<Cmpt, Args...>::nComponents; ++i)
         {
             result.get(i) = lhs.get(i) * rhs.get(i);
         }
