@@ -113,8 +113,7 @@ namespace Foam
         //- Return *this (used for point which is a typedef to VectorCpld<scalar>.
         inline const VectorCpld<Cmpt, Args...> &centre(
             const Foam::List<VectorCpld<Cmpt, Args...>> &) const;
-
-    
+   
     };
 template <class Cmpt, class... Args>
 inline VectorCpld<Cmpt, Args...> operator*(
@@ -122,22 +121,8 @@ inline VectorCpld<Cmpt, Args...> operator*(
     const VectorCpld<Cmpt, Args...>& rhs);  
     // Friend function to define the multiplication operator
 
+// typedef VectorCpld<Cmpt> type;
 
-/*
-    template <class Cmpt>
-    class typeOfRank<Cmpt, 1>
-    {
-    public:
-        typedef VectorCpld<Cmpt, Args...> type;
-    };
-
-    template <class Cmpt>
-    class symmTypeOfRank<Cmpt, 1>
-    {
-    public:
-        typedef VectorCpld<Cmpt, Args...> type;
-    };
-*/
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 } // End namespace Foam

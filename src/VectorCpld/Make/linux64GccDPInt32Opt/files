@@ -1,3 +1,0 @@
-SOURCE += vectorCpld.C
-
-LIB = $(FOAM_USER_LIBBIN)/libVectorCpld

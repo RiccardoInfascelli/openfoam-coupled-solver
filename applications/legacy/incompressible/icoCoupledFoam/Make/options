@@ -1,9 +1,11 @@
 EXE_INC = \
     -I$(LIB_SRC)/finiteVolume/lnInclude \
     -I$(LIB_SRC)/meshTools/lnInclude \
-    -I$(HOME)/$(WM_PROJECT)/aeroHPCgroupB/src/Vector2D/lnInclude
+    -I$(AEROHPC_DIR)/src/finiteVolume/fvMatrices/lnInclude \
+    -I$(AEROHPC_DIR)/src/VectorCpld/lnInclude
 
 EXE_LIBS = \
     -lfiniteVolume \
     -lmeshTools \
-    -L $(FOAM_USER_LIBBIN) -lVector4D
+    -L $(FOAM_USER_LIBBIN) -lVectorCpld \
+    -L $(FOAM_USER_LIBBIN) -lBlockMatrix

@@ -29,6 +29,7 @@
 #include "vectorCpld.H"
 
 // * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
+
 /*
 template <class... Args>
 const char *const Foam::vectorCpld<Args...>::vsType::typeName = "vectorCpld";

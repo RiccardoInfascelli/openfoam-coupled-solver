@@ -2,7 +2,7 @@
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Copyright (C) 2011-2018 OpenFOAM Foundation
+    \\  /    A nd           | Copyright (C) 2011-2021 OpenFOAM Foundation
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
 License
@@ -26,29 +26,36 @@ License
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 template<class Cmpt>
-inline Foam::Vector4D<Cmpt>::Vector4D()
+inline Foam::VectorUp<Cmpt>::VectorUp()
 {}
 
 
 template<class Cmpt>
-inline Foam::Vector4D<Cmpt>::Vector4D(const Foam::zero)
+inline Foam::VectorUp<Cmpt>::VectorUp(const Foam::zero)
 :
-    Vector4D::vsType(Zero)
+    VectorUp::vsType(Zero)
 {}
 
 
 template<class Cmpt>
-inline Foam::Vector4D<Cmpt>::Vector4D
+template<class Cmpt2>
+inline Foam::VectorUp<Cmpt>::VectorUp
 (
-    const VectorSpace<Vector4D<Cmpt>, Cmpt, 4>& vs
+    const VectorSpace<VectorUp<Cmpt2>, Cmpt2, 4>& vs
 )
 :
-    Vector4D::vsType(vs)
+    VectorUp::vsType(vs)
 {}
 
 
 template<class Cmpt>
-inline Foam::Vector4D<Cmpt>::Vector4D(const Cmpt& vx, const Cmpt& vy, const Cmpt& vz, const Cmpt& p)
+inline Foam::VectorUp<Cmpt>::VectorUp
+(
+    const Cmpt& vx,
+    const Cmpt& vy,
+    const Cmpt& vz,
+    const Cmpt& p
+)
 {
     this->v_[X] = vx;
     this->v_[Y] = vy;
@@ -58,83 +65,123 @@ inline Foam::Vector4D<Cmpt>::Vector4D(const Cmpt& vx, const Cmpt& vy, const Cmpt
 
 
 template<class Cmpt>
-inline Foam::Vector4D<Cmpt>::Vector4D(Istream& is)
+inline Foam::VectorUp<Cmpt>::VectorUp(Istream& is)
 :
-    Vector4D::vsType(is)
+    VectorUp::vsType(is)
 {}
 
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
 template<class Cmpt>
-inline const Cmpt& Foam::Vector4D<Cmpt>::x() const
+inline const Cmpt& Foam::VectorUp<Cmpt>::x() const
 {
     return this->v_[X];
 }
 
 template<class Cmpt>
-inline const Cmpt& Foam::Vector4D<Cmpt>::y() const
+inline const Cmpt& Foam::VectorUp<Cmpt>::y() const
 {
     return this->v_[Y];
 }
 
 template<class Cmpt>
-inline const Cmpt& Foam::Vector4D<Cmpt>::z() const
+inline const Cmpt& Foam::VectorUp<Cmpt>::z() const
 {
     return this->v_[Z];
 }
 
 template<class Cmpt>
-inline const Cmpt& Foam::Vector4D<Cmpt>::p() const
+inline const Cmpt& Foam::VectorUp<Cmpt>::p() const
 {
     return this->v_[P];
 }
 
 
 template<class Cmpt>
-inline Cmpt& Foam::Vector4D<Cmpt>::x()
+inline Cmpt& Foam::VectorUp<Cmpt>::x()
 {
     return this->v_[X];
 }
 
 template<class Cmpt>
-inline Cmpt& Foam::Vector4D<Cmpt>::y()
+inline Cmpt& Foam::VectorUp<Cmpt>::y()
 {
     return this->v_[Y];
 }
 
 template<class Cmpt>
-inline Cmpt& Foam::Vector4D<Cmpt>::z()
+inline Cmpt& Foam::VectorUp<Cmpt>::z()
 {
     return this->v_[Z];
 }
 
 template<class Cmpt>
-inline Cmpt& Foam::Vector4D<Cmpt>::p()
+inline Cmpt& Foam::VectorUp<Cmpt>::p()
 {
     return this->v_[P];
 }
 
 
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
+
+template<class Cmpt>
+inline const Foam::VectorUp<Cmpt>& Foam::VectorUp<Cmpt>::centre
+(
+    const Foam::List<VectorUp<Cmpt>>&
+)const
+{
+    return *this;
+}
+
+
+// * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
 
 namespace Foam
 {
 
-// * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+//- Dummy innerProduct for scalar to allow the construction of vtables for
+//  virtual member functions involving the inner-products of fields
+//  for which a "NotImplemented" specialisation for scalar is provided.
+template<class Cmpt>
+class innerProduct<VectorUp<Cmpt>, scalar>
+{
+public:
+
+    typedef scalar type;
+};
+
 
 template<class Cmpt>
-inline typename innerProduct<Vector4D<Cmpt>, Vector4D<Cmpt>>::type
-operator&(const Vector4D<Cmpt>& v1, const Vector4D<Cmpt>& v2)
+inline typename innerProduct<VectorUp<Cmpt>, VectorUp<Cmpt>>::type
+operator&(const VectorUp<Cmpt>& v1, const VectorUp<Cmpt>& v2)
 {
-    return Cmpt(v1.x()*v2.x() + v1.y()*v2.y() +v1.z()*v2.z());
+    return Cmpt(v1.x()*v2.x() + v1.y()*v2.y() + v1.z()*v2.z());
 }
 
 
 template<class Cmpt>
-inline scalar Vector4D<Cmpt>::perp(const Vector4D<Cmpt>& b) const
+inline VectorUp<Cmpt> operator^(const VectorUp<Cmpt>& v1, const VectorUp<Cmpt>& v2)
 {
-    return x()*b.y()-y()*b.x();
+    return VectorUp<Cmpt>
+    (
+        (v1.y()*v2.z() - v1.z()*v2.y()),
+        (v1.z()*v2.x() - v1.x()*v2.z()),
+        (v1.x()*v2.y() - v1.y()*v2.x())
+    );
+}
+
+
+// * * * * * * * * * * * * * * * Global Functions  * * * * * * * * * * * * * //
+
+template<class Cmpt>
+inline VectorUp<Cmpt> perpendicular(const VectorUp<Cmpt>& v)
+{
+    VectorUp<Cmpt> u(Zero);
+    u[findMin(cmptMag(v))] = 1;
+    return u ^ v;
 }
 
 

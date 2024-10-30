@@ -1,3 +1,0 @@
-SOURCE += icoCoupledFoam.C
-
-EXE = $(FOAM_USER_APPBIN)/icoCoupledFoam

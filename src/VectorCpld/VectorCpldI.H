@@ -28,16 +28,19 @@ License
 template <class Cmpt, typename... Args>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Foam::zero)
     : VectorCpld::vsType(Zero)
-{
-}
+{}
 
 template <class Cmpt, typename... Args>
 template <class Cmpt2>
-inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(
-    const VectorSpace<VectorCpld<Cmpt2, Args...>, Cmpt2, sizeof...(Args)> &vs)
-    : VectorCpld::vsType(vs)
-{
-}
+inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld
+(
+    const VectorSpace<VectorCpld<Cmpt2, Args...>,
+    Cmpt2,
+    sizeof...(Args)> &vs
+)
+:
+VectorCpld::vsType(vs)
+{}
 
 
 template <typename Cmpt, typename... Args>
@@ -48,13 +51,15 @@ inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld(const Args &... components)
     ((this->v_[i++] = components), ...); // expression folding
 }
 
+
 template <typename Cmpt, typename... Args>
 inline Foam::VectorCpld<Cmpt, Args...>::VectorCpld()
 {
     // Initialize components to a default value (e.g., zero)
     for (std::size_t i = 0; i < nComponents; ++i)
     {
-        this->v_[i] = Cmpt(); // Default initialization, e.g., zero for numeric types
+        // Default initialization, e.g., zero for numeric typesq
+        this->v_[i] = Cmpt(); 
     }
 }
 
@@ -135,23 +140,6 @@ namespace Foam
         }
         return result;
     }
-   
-
-
-    // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-
-
-
-    // * * * * * * * * * * * * * * * Global Functions  * * * * * * * * * * * * * //
-
-    ////////////////
-    // Missing innerproduct etc. functions
-    ////////////////
-
-    
-
-    // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-
-} // End namespace Foam
+}   
 
 // ************************************************************************* //
