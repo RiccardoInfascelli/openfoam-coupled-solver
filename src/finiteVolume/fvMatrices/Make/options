@@ -1,0 +1,9 @@
+EXE_INC = \
+    -I$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude \
+    -I$(WM_PROJECT_DIR)/src/finiteVolume/lnInclude \
+    -I$(HOME)/OpenFOAM/aeroHPCgroupB/src/finiteVolume/fvMatrices/lnInclude
+
+LIB_LIBS = \
+    -lfiniteVolume \
+    -lOpenFOAM \
+    -lmeshTools

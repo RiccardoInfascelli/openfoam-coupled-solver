@@ -44,6 +44,7 @@ Description
 #include "fvmDdt.H"
 #include "fvmDiv.H"
 #include "fvmLaplacian.H"
+#include "blockMatrix.H"
 
 using namespace Foam;
 
@@ -68,27 +69,39 @@ int main(int argc, char *argv[])
     {
         Info<< "Time = " << runTime.userTimeName() << nl << endl;
 
-        #include "CourantNo.H"
-
-        // Momentum predictor
-
-        fvVectorMatrix UEqn
-        (
+        blockMatrix<vector> UEqn(
             fvm::ddt(U)
           + fvm::div(phi, U)
           - fvm::laplacian(nu, U)
         );
 
+        //P is a VolScalarField which is a typename for volField<scalar>, volField = GeometricField<Type,PatchField,GeoMesh>
+        Info << "p " << p.primitiveField() << endl;
+        //Info << "grad(p) " << fvc::grad(p) << endl;
+        UEqn.updateMatrix(/*fvc::grad(p)*/);
+        UEqn.info();
+        return 0;
+        #include "CourantNo.H"
+
+        // Momentum predictor
+
+        /*fvVectorMatrix UEqn
+        (
+            fvm::ddt(U)
+          + fvm::div(phi, U)
+          - fvm::laplacian(nu, U)
+        );*/
+
         if (piso.momentumPredictor())
         {
-            solve(UEqn == -fvc::grad(p));
+            solve(UEqn.coupled == -fvc::grad(p));
         }
 
         // --- PISO loop
         while (piso.correct())
         {
-            volScalarField rAU(1.0/UEqn.A());
-            volVectorField HbyA(constrainHbyA(rAU*UEqn.H(), U, p));
+            volScalarField rAU(1.0/UEqn.coupled.A());
+            volVectorField HbyA(constrainHbyA(rAU*UEqn.coupled.H(), U, p));
             surfaceScalarField phiHbyA
             (
                 "phiHbyA",

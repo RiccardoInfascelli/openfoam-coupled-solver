@@ -1,0 +1,2 @@
+SOURCE += blockMatrix.C
+LIB = $(FOAM_USER_LIBBIN)/libBlockMatrix

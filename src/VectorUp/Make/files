@@ -1,0 +1,3 @@
+VectorUp.H
+
+LIB = $(FOAM_USER_LIBBIN)/VectorUp
