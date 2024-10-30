@@ -31,7 +31,7 @@
 #------------------------------------------------------------------------------
 
 # Set the OpenFOAM environment
-export AEROHPC_DIR=$WM_PROJECT_INST_DIR_/aeroHPCgroupB
+export AEROHPC_DIR=$WM_PROJECT_INST_DIR/aeroHPCgroupB
 
 #------------------------------------------------------------------------------
 
