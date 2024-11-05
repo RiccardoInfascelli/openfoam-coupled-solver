@@ -102,18 +102,25 @@ namespace Foam
             template <std::size_t Index>
             inline auto &get();
 
+            
+
+
         // Member Operators
 
-            // - Addition operator
+            inline CoupledVector<Args...> operator+(const CoupledVector<Args...>& rhs) const;
+
+            inline CoupledVector<Args...> operator-(const CoupledVector<Args...>& rhs) const;
+
+            inline CoupledVector<Args...> operator*(const scalar& scalarValue) const;
+
+            inline CoupledVector<Args...> operator/(const scalar& scalarValue) const;
+
             inline void operator+=(const CoupledVector &rhs);
 
-            // - Subtraction operator
             inline void operator-=(const CoupledVector &rhs);
 
-            // - Multiplication operator
             inline void operator*=(const scalar &rhs);
 
-            // - Division operator
             inline void operator/=(const scalar &rhs);
 
 };
