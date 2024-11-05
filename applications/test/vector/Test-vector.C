@@ -1,49 +1,39 @@
 #include "vector.H"
 #include "IOstreams.H"
 #include "CoupledVector.H"
+#include "coupledVector.H"
 
 using namespace Foam;
 
 int main()
 {
-    Info<< vector::zero << endl
-        << vector::one << endl
-        << vector::dim << endl
-        << vector::rank << endl;
-
     vector d(0.5, 0.5, 0.5);
-    d /= mag(d);
-    
-    Info << "######### Custom Vector ############" << endl;
-    CoupledVector<double,double,double,double> x(1.0, 2.0, 3.0, 4.0);
 
-    Info << x.get<0>() << endl;
-    Info << x << endl;
-    
+    Info << "*************** Coupled Vector ******************" << endl;
+    CoupledVector<vector,double,double,double> x(d, 2.0, 3.0, 4.0);
+    CoupledVector<vector,double,double,double> y(d, 2.0, 3.0, 4.0);
+    List<double> l{13.0, 14.0, 15.0};
+
+    VectorUP z(d,10.0);
+    VectorUPE e(d, 11.0, 12.0);
+    VectorGen f(d, l);
+
+    Info << "Vector x: " << x << endl;
+    Info <<"First element of x: " << x.get<0>() << endl;
+    Info << "x + y: " << x + y << endl;
+    Info << "x - y: " << x - y << endl;
+    Info << "x * 2: " << x * 2.0 << endl;
+    Info << "x / 2: " << x / 2.0 << endl;
+    x += y;
+    Info << "x += y: " << x << endl;
+
+    Info << "Vector UP: " << z << endl;
+    Info << "Vector UPE: " << e << endl;
+    Info << l << endl;
+    Info << "Vector Gen: " << f << endl;
+
+    Info << "************************************************" << endl;
 
 
-    Info << "##################################" << endl;
-
-
-    vector dSmall = (1e-100)*d;
-    dSmall /= mag(dSmall);
-
-    Info<< (dSmall - d) << endl;
-
-    d *= 4.0;
-
-    Info<< d << endl;
-
-    Info<< d + d << endl;
-
-    Info<< magSqr(d) << endl;
-
-    vector d2(0.5, 0.51, -0.5);
-    Info<< cmptMax(d2) << " "
-        << cmptSum(d2) << " "
-        << cmptProduct(d2) << " "
-        << cmptMag(d2)
-        << endl;
-    Info<< min(d, d2) << endl;
     return 0;
 }

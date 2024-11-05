@@ -4,15 +4,14 @@
 #include "scalar.H"
 #include "CoupledVector.H"
 #include "contiguous.H"
+#include "vector.H"
 
 namespace Foam
 {
 
-
-
-//- Data associated with vector2D type are contiguous
-// template <class... Args>
-// inline bool contiguous<coupledVector<<Args...>>() { return true; }
+    typedef CoupledVector<vector, double> VectorUP;
+    typedef CoupledVector<vector, double, double> VectorUPE;
+    typedef CoupledVector<vector, List<double>> VectorGen;
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
