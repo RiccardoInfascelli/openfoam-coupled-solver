@@ -65,31 +65,6 @@ inline auto &Foam::CoupledVector<Args...>::get()
 
 // * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
 
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator+=(const CoupledVector &rhs)
-{
-    v_ += rhs.v_;
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator-=(const CoupledVector &rhs)
-{
-    v_ -= rhs.v_;
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator*=(const scalar &rhs)
-{
-    v_ *= rhs;
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator/=(const scalar &rhs)
-{
-    v_ /= rhs;
-}
-
 // Implementation of the recursive helper functions
 template <std::size_t Index, typename... Args>
 typename std::enable_if<Index == sizeof...(Args), void>::type
@@ -176,6 +151,33 @@ Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator/(const doubl
     return result;
 }
 
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator+=(const CoupledVector &rhs)
+{
+    // Add elements from rhs to the current vector
+    addElements<0>(*this, *this, rhs); // This modifies *this in place
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator-=(const CoupledVector &rhs)
+{
+    // Subtract elements from rhs from the current vector
+    subElements<0>(*this, *this, rhs); // This modifies *this in place
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator*=(const double &scalarValue)
+{
+    // Multiply each element of the current vector by scalarValue
+    mulElements<0>(*this, *this, scalarValue); // This modifies *this in place
+}
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator/=(const double &scalarValue)
+{
+    // Divide each element of the current vector by scalarValue
+    divElements<0>(*this, *this, scalarValue); // This modifies *this in place
+}
    // Helper function to print each element of the tuple recursively
     template <std::size_t Index = 0, typename... Args>
     typename std::enable_if<Index == sizeof...(Args), void>::type
