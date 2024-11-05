@@ -42,6 +42,8 @@ SourceFiles
 #define CoupledVector_H
 
 #include "VectorSpace.H"
+#include "IOstreams.H"
+#include <tuple>
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -102,12 +104,6 @@ namespace Foam
 
         // Member Operators
 
-            // - Access element by index (read-only)
-            inline const auto &operator[](std::size_t index) const;
-
-            // - Access element by index (read-write)
-            inline auto &operator[](std::size_t index);
-
             // - Addition operator
             inline void operator+=(const CoupledVector &rhs);
 
@@ -120,11 +116,13 @@ namespace Foam
             // - Division operator
             inline void operator/=(const scalar &rhs);
 
-   
 };
+template <class... Args>
+inline Ostream& operator<<(Foam::Ostream& os, const CoupledVector<Args...>& vec);
 
 
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
 
 } // End namespace Foam
 

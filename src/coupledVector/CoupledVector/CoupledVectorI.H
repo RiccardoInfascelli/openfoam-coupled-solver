@@ -51,31 +51,19 @@ template <class... Args>
 template <std::size_t Index>
 inline const auto &Foam::CoupledVector<Args...>::get() const
 {
-    return v_[Index];
+    return std::get<Index>(v_);
 }
 
 template <class... Args>
 template <std::size_t Index>
 inline auto &Foam::CoupledVector<Args...>::get()
 {
-    return v_[Index];
+    return std::get<Index>(v_);
 }
 
 
 
 // * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
-
-template <class... Args>
-inline const auto &Foam::CoupledVector<Args...>::operator[](std::size_t index) const
-{
-    return v_[index];
-}
-
-template <class... Args>
-inline auto &Foam::CoupledVector<Args...>::operator[](std::size_t index)
-{
-    return v_[index];
-}
 
 template <class... Args>
 inline void Foam::CoupledVector<Args...>::operator+=(const CoupledVector &rhs)
@@ -100,6 +88,36 @@ inline void Foam::CoupledVector<Args...>::operator/=(const scalar &rhs)
 {
     v_ /= rhs;
 }
+
+   // Helper function to print each element of the tuple recursively
+    template <std::size_t Index = 0, typename... Args>
+    typename std::enable_if<Index == sizeof...(Args), void>::type
+    printTuple(Foam::Ostream& os, const std::tuple<Args...>&)
+    {
+        // Base case: end of recursion
+        return;
+    }
+
+    template <std::size_t Index = 0, typename... Args>
+    typename std::enable_if<Index < sizeof...(Args), void>::type
+    printTuple(Foam::Ostream& os, const std::tuple<Args...>& tuple)
+    {   
+        os << std::get<Index>(tuple);
+         if (Index + 1 < sizeof...(Args)) 
+            os << ' '; // Print space only if this is not the last element
+
+        printTuple<Index + 1>(os, tuple);  // Recurse to the next element
+    }
+
+    // Overloaded operator<< for CoupledVector
+    template<typename... Args>
+    inline Foam::Ostream& Foam::operator<<(Foam::Ostream& os, const Foam::CoupledVector<Args...>& vec)
+    {
+        os << '(';
+        printTuple(os, vec.v_);  // Print each element in the tuple
+        os << ')';
+        return os;
+    }
 
 
 // ************************************************************************* //

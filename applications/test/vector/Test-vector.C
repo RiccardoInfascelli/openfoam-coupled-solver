@@ -13,23 +13,14 @@ int main()
 
     vector d(0.5, 0.5, 0.5);
     d /= mag(d);
-    CoupledVector<double,double,double, double> x(0.11, 0.11, 0.11); 
-    CoupledVector<double,double,double,double> y(0.2,0.2,0.2);
+    
     Info << "######### Custom Vector ############" << endl;
+    CoupledVector<double,double,double,double> x(1.0, 2.0, 3.0, 4.0);
+
+    Info << x.get<0>() << endl;
     Info << x << endl;
-    Info << x.get(0) << endl;
-    Info << y << endl;
-    Info << x + y << endl;
-    Info << x - y << endl;
-    if (x == y)
-        Info << "x == y" << endl;
-    else
-        Info << "x != y" << endl;
-    Info << x * y << endl;
-    Info << CoupledVector<double,double,double,double>::dim << endl;
-    Info << CoupledVector<double,double,double,double>::rank << endl;
-    //Info << CoupledVector<double,double,double,double>::zero << endl;
-    //Info << CoupledVector<double,double,double,double>::one << endl;
+    
+
 
     Info << "##################################" << endl;
 
