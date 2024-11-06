@@ -1,3 +1,0 @@
-vector4D.C
-
-LIB = $(FOAM_USER_LIBBIN)/libVector4D

@@ -4,6 +4,28 @@
 The repository ` aeroHPCgroupB ` is assumed to be placed in the `/home/student/OpenFOAM/` directory.
 You should have something like this:
 /home/student/OpenFOAM/aeroHPCgroupB/
+<<<<<<< HEAD
+  ├── Allwmake
+  ├── COPYING
+  ├── README
+  ├── README.org
+  ├── applications
+  ├── bin
+  ├── doc
+  ├── etc
+  ├── platforms
+  ├── run
+  ├── src
+  ├── tutorials
+  └── wmake
+
+## Where to create new files
+New files should be written in subdirectories in the ` src/` directory and have their own Make directory.
+See `src/test` for an example. 
+For each new directory in `src`, the Allwmake in ` src` should include (for test directory example)
+
+` wmake $targetType test`
+=======
 - ├── Allwmake
 - ├── COPYING
 - ├── README
@@ -27,12 +49,15 @@ See `src/Readme.md` for a more complex explaination.
 For each new directory in `src`, the Allwmake in ` src` should include:
 
 `wmake $targetType <libName>`
+>>>>>>> master
 
 ## How to compile
 In the main repo folder run:
 ```console
 ./Allwmake
 ```
+<<<<<<< HEAD
+=======
 if it gives an error "Permission Denied":
 ```console
 chmod +x Allwmake
@@ -41,6 +66,7 @@ chmod +x Allwmake
 cd ..
 ./Allwmake
 ```
+>>>>>>> master
 
 
 

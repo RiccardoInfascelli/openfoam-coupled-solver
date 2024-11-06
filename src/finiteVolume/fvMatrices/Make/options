@@ -1,7 +1,8 @@
 EXE_INC = \
     -I$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude \
     -I$(WM_PROJECT_DIR)/src/finiteVolume/lnInclude \
-    -I$(HOME)/OpenFOAM/aeroHPCgroupB/src/finiteVolume/fvMatrices/lnInclude
+    -I$(AEROHPC_DIR)/src/VectorCpld/lnInclude \
+    -I$(AEROHPC_DIR)/src/finiteVolume/fvMatrices/lnInclude
 
 LIB_LIBS = \
     -lfiniteVolume \
