@@ -9,9 +9,9 @@
 namespace Foam
 {
 
-    typedef CoupledVector<vector, double> VectorUP;
-    typedef CoupledVector<vector, double, double> VectorUPE;
-    typedef CoupledVector<vector, List<double>> VectorGen;
+    typedef CoupledVector<vector, scalar> VectorUp;
+    typedef CoupledVector<vector, scalar, scalar> VectorUpe;
+    typedef CoupledVector<vector, scalar ,scalar , scalarList> VectorUpeX;
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 

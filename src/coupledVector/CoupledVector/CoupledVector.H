@@ -43,6 +43,7 @@ SourceFiles
 
 #include "VectorSpace.H"
 #include "IOstreams.H"
+#include "scalarList.H"
 #include <tuple>
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -124,6 +125,7 @@ namespace Foam
             inline void operator/=(const scalar &rhs);
 
 };
+
 template <class... Args>
 inline Ostream& operator<<(Foam::Ostream& os, const CoupledVector<Args...>& vec);
 

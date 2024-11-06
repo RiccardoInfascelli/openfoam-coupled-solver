@@ -75,7 +75,13 @@ addElements(Foam::CoupledVector<Args...>& result, const Foam::CoupledVector<Args
 
 template <std::size_t Index, typename... Args>
 typename std::enable_if<Index < sizeof...(Args), void>::type
-addElements(Foam::CoupledVector<Args...>& result, const Foam::CoupledVector<Args...>& lhs, const Foam::CoupledVector<Args...>& rhs) {
+addElements
+(
+    Foam::CoupledVector<Args...>& result, 
+    const Foam::CoupledVector<Args...>& lhs, 
+    const Foam::CoupledVector<Args...>& rhs
+) 
+{
     result.template get<Index>() = lhs.template get<Index>() + rhs.template get<Index>(); // Perform addition
     addElements<Index + 1>(result, lhs, rhs); // Recurse to the next element
 }
@@ -124,7 +130,11 @@ divElements(Foam::CoupledVector<Args...>& result, const Foam::CoupledVector<Args
 
 // Operator overloads
 template <typename... Args>
-Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator+(const Foam::CoupledVector<Args...>& rhs) const {
+Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator+
+(
+    const Foam::CoupledVector<Args...>& rhs
+) const 
+{
     CoupledVector<Args...> result;
     addElements<0>(result, *this, rhs); // Call the recursive add function
     return result;
