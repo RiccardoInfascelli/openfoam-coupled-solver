@@ -51,6 +51,7 @@ inline Foam::CoupledVector<Args...>::CoupledVector(Istream &is)
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
+// TODO: rename into component
 template <class... Args>
 template <std::size_t Index>
 inline const auto &Foam::CoupledVector<Args...>::get() const
@@ -66,22 +67,101 @@ inline auto &Foam::CoupledVector<Args...>::get()
 }
 
 
-// * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
+// * * * * * * * * * * * * * * * Member Operators  * * * * * * * * * * * * * //
 
-// Implementation of the recursive helper functions
-template <std::size_t Index, typename... Args>
-typename std::enable_if<Index == sizeof...(Args), void>::type
-addElements
+// TODO: these are global operators
+template <typename... Args>
+Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator+
 (
-    Foam::CoupledVector<Args...>& result,
-    const Foam::CoupledVector<Args...>& lhs,
     const Foam::CoupledVector<Args...>& rhs
-) 
+)const 
 {
-    // Base case: end of recursion
-    return;
+    CoupledVector<Args...> result;
+    addElements<0>(result, *this, rhs);
+    return result;
 }
 
+//- Overload for the base case. The template overload is 
+// ignored if the Index is equal to the size of the tuple.
+template <typename... Args>
+Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator-
+(
+    const Foam::CoupledVector<Args...>& rhs
+)const 
+{
+    CoupledVector<Args...> result;
+    subElements<0>(result, *this, rhs);
+    return result;
+}
+
+
+template <typename... Args>
+Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator*
+(
+    const double& scalarValue
+)const 
+{
+    CoupledVector<Args...> result;
+    mulElements<0>(result, *this, scalarValue);
+    return result;
+}
+
+
+template <typename... Args>
+Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator/
+(
+    const double& scalarValue
+)const 
+{
+    CoupledVector<Args...> result;
+    divElements<0>(result, *this, scalarValue);
+    return result;
+}
+
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator+=
+(
+    const CoupledVector &rhs
+)
+{
+    addElements<0>(*this, *this, rhs);
+}
+
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator-=
+(
+    const CoupledVector &rhs
+)
+{
+    subElements<0>(*this, *this, rhs);
+}
+
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator*=
+(
+    const double &scalarValue
+)
+{
+    mulElements<0>(*this, *this, scalarValue);
+}
+
+
+template <class... Args>
+inline void Foam::CoupledVector<Args...>::operator/=
+(
+    const double &scalarValue
+)
+{
+    divElements<0>(*this, *this, scalarValue);
+}
+
+
+// * * * * * * * * * * * * * * * Helper functions  * * * * * * * * * * * * * //
+
+//- Helper recursive function to add two CoupledVectors. 
 template <std::size_t Index, typename... Args>
 typename std::enable_if<Index < sizeof...(Args), void>::type
 addElements
@@ -91,9 +171,25 @@ addElements
     const Foam::CoupledVector<Args...>& rhs
 ) 
 {
-    result.template get<Index>() = lhs.template get<Index>() + rhs.template get<Index>(); // Perform addition
-    addElements<Index + 1>(result, lhs, rhs); // Recurse to the next element
+    result.template get<Index>() = lhs.template get<Index>() + rhs.template get<Index>();
+    addElements<Index + 1>(result, lhs, rhs);
 }
+
+
+//- Overload for the base case. The template overload is
+// ignored if the Index is equal to the size of the tuple.
+template <std::size_t Index, typename... Args>
+typename std::enable_if<Index == sizeof...(Args), void>::type
+addElements
+(
+    Foam::CoupledVector<Args...>& result,
+    const Foam::CoupledVector<Args...>& lhs,
+    const Foam::CoupledVector<Args...>& rhs
+) 
+{
+    return;
+}
+
 
 // Repeat for subtraction
 template <std::size_t Index, typename... Args>
@@ -117,11 +213,12 @@ subElements
     const Foam::CoupledVector<Args...>& rhs
 ) 
 {
-    result.template get<Index>() = lhs.template get<Index>() - rhs.template get<Index>(); // Perform subtraction
-    subElements<Index + 1>(result, lhs, rhs); // Recurse to the next element
+    result.template get<Index>() = lhs.template get<Index>() - rhs.template get<Index>();
+    // Recurse to the next element 
+    subElements<Index + 1>(result, lhs, rhs);
 }
 
-// Implement similar for multiplication
+
 template <std::size_t Index, typename... Args>
 typename std::enable_if<Index == sizeof...(Args), void>::type
 mulElements
@@ -143,11 +240,11 @@ mulElements
     const double& scalarValue
 ) 
 {
-    result.template get<Index>() = lhs.template get<Index>() * scalarValue; // Perform multiplication
-    mulElements<Index + 1>(result, lhs, scalarValue); // Recurse to the next element
+    result.template get<Index>() = lhs.template get<Index>() * scalarValue;
+    // Recurse to the next element
+    mulElements<Index + 1>(result, lhs, scalarValue); 
 }
 
-// Implement similar for division
 template <std::size_t Index, typename... Args>
 typename std::enable_if<Index == sizeof...(Args), void>::type
 divElements
@@ -169,95 +266,36 @@ divElements
     const double& scalarValue
 ) 
 {
-    result.template get<Index>() = lhs.template get<Index>() / scalarValue; // Perform division
-    divElements<Index + 1>(result, lhs, scalarValue); // Recurse to the next element
+    result.template get<Index>() = lhs.template get<Index>() / scalarValue;
+    // Recurse to the next element
+    divElements<Index + 1>(result, lhs, scalarValue);
 }
 
-// Operator overloads
-template <typename... Args>
-Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator+
-(
-    const Foam::CoupledVector<Args...>& rhs
-)const 
+
+
+template<typename... Args>
+inline Foam::Ostream& Foam::operator<<(Foam::Ostream& os, const Foam::CoupledVector<Args...>& vec)
 {
-    CoupledVector<Args...> result;
-    addElements<0>(result, *this, rhs); // Call the recursive add function
-    return result;
+    os << '(';
+    printTuple(os, vec.v_);
+    os << ')';
+    return os;
 }
 
-template <typename... Args>
-Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator-
-(
-    const Foam::CoupledVector<Args...>& rhs
-)const 
-{
-    CoupledVector<Args...> result;
-    subElements<0>(result, *this, rhs); // Call the recursive subtract function
-    return result;
+//- Helper recursive function to print the CoupledVector components. 
+template <std::size_t Index = 0, typename... Args>
+typename std::enable_if<Index < sizeof...(Args), void>::type
+printTuple(Foam::Ostream& os, const std::tuple<Args...>& tuple)
+{   
+    os << std::get<Index>(tuple);
+    if (Index + 1 < sizeof...(Args)) 
+        os << ' ';
+
+    printTuple<Index + 1>(os, tuple);
 }
 
-template <typename... Args>
-Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator*
-(
-    const double& scalarValue
-)const 
-{
-    CoupledVector<Args...> result;
-    mulElements<0>(result, *this, scalarValue); // Call the recursive multiply function
-    return result;
-}
-
-template <typename... Args>
-Foam::CoupledVector<Args...> Foam::CoupledVector<Args...>::operator/
-(
-    const double& scalarValue
-)const 
-{
-    CoupledVector<Args...> result;
-    divElements<0>(result, *this, scalarValue); // Call the recursive divide function
-    return result;
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator+=
-(
-    const CoupledVector &rhs
-)
-{
-    // Add elements from rhs to the current vector
-    addElements<0>(*this, *this, rhs); // This modifies *this in place
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator-=
-(
-    const CoupledVector &rhs
-)
-{
-    // Subtract elements from rhs from the current vector
-    subElements<0>(*this, *this, rhs); // This modifies *this in place
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator*=
-(
-    const double &scalarValue
-)
-{
-    // Multiply each element of the current vector by scalarValue
-    mulElements<0>(*this, *this, scalarValue); // This modifies *this in place
-}
-
-template <class... Args>
-inline void Foam::CoupledVector<Args...>::operator/=
-(
-    const double &scalarValue
-)
-{
-    // Divide each element of the current vector by scalarValue
-    divElements<0>(*this, *this, scalarValue); // This modifies *this in place
-}
-   // Helper function to print each element of the tuple recursively
+//- Overload for the base case. The template overload is 
+// ignored if the Index is equal to the size of the tuple.
 template <std::size_t Index = 0, typename... Args>
 typename std::enable_if<Index == sizeof...(Args), void>::type
 printTuple(Foam::Ostream& os, const std::tuple<Args...>&)
@@ -266,26 +304,6 @@ printTuple(Foam::Ostream& os, const std::tuple<Args...>&)
     return;
 }
 
-template <std::size_t Index = 0, typename... Args>
-typename std::enable_if<Index < sizeof...(Args), void>::type
-printTuple(Foam::Ostream& os, const std::tuple<Args...>& tuple)
-{   
-    os << std::get<Index>(tuple);
-    if (Index + 1 < sizeof...(Args)) 
-        os << ' '; // Print space only if this is not the last element
-
-    printTuple<Index + 1>(os, tuple);  // Recurse to the next element
-}
-
-// Overloaded operator<< for CoupledVector
-template<typename... Args>
-inline Foam::Ostream& Foam::operator<<(Foam::Ostream& os, const Foam::CoupledVector<Args...>& vec)
-{
-    os << '(';
-    printTuple(os, vec.v_);  // Print each element in the tuple
-    os << ')';
-    return os;
-}
 
 
 // ************************************************************************* //
