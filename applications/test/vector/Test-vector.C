@@ -3,6 +3,10 @@
 #include "CoupledVector.H"
 #include "coupledVector.H"
 
+#include "vectorUp.H"
+#include "vectorUpe.H"
+#include "vectorUpeX.H"
+
 using namespace Foam;
 
 int main()
@@ -28,6 +32,8 @@ int main()
     Info << "x += y: " << x << endl << endl;
 
     Info << "Vector UP: " << z << endl << endl;
+    Info << "Vecotr UP elements: " << z[0] << ", " << z[1] << endl << endl;
+    Info << "Vector UP comps: " << z.x()  << ", " << z.y() << ", " << z.z() << endl;
 
     Info << "Vector UPE: " << e << endl;
 
@@ -38,7 +44,6 @@ int main()
     Info << "Vector Gen: " << f << endl;
 
     Info << "******************************************************" << endl;
-
 
     return 0;
 }
