@@ -7,8 +7,8 @@
 #include "vector.H"
 #include "VectorN.H"
 #include "vectorUp.H"
-//#include "vectorUpe.H"
-//#include "vectorUpeX.H"
+#include "vectorUpe.H"
+//#include "vectorUpex.H"
 
 namespace Foam
 {

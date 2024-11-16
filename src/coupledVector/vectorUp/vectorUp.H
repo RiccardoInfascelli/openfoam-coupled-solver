@@ -7,10 +7,6 @@
 #include "CoupledVector.H"
 #include "VectorN.H"
 
-/*
-The flattenning methods will return the vectorN object that Matteo has implemented as coupledVector.
-*/
-
 namespace Foam {
 
 class VectorUp : public CoupledVector<vector, scalar>

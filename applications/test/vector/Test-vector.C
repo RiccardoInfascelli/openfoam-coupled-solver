@@ -21,8 +21,12 @@ int main()
 
     VectorUp z(d,10.0);
     auto z_flat = z.flatten();
-    //VectorUpe e(d, 11.0, 12.0);
+
+    VectorUpe e(d, 11.0, 12.0);
+    auto e_flat = e.flatten();
+
     //VectorUpeX f(d,1.0 ,2.0 , l);
+    //auto f_flat = f.flatten();
 
     Info << "Vector x: " << x << endl;
     Info <<"First element of x: " << x.get<0>() << endl;
@@ -33,18 +37,18 @@ int main()
     x += y;
     Info << "x += y: " << x << endl << endl;
 
-    Info << "Vector UP: " << z << endl << endl;
-    //Info << "Vecotr UP elements: " << z[0] << ", " << z[1] << endl << endl;
-    Info << "Vector UP comps: " << z.x()  << ", " << z.y() << ", " << z.z() << endl;
+    Info << "Vector UP: " << z << endl;
+    Info << "Vector UP comps: " << z.x()  << ", " << z.y() << ", " << z.z() << ", " << z.p() << endl;
     Info << "Vector UP flat: " << z_flat << endl << endl;
 
-    // Info << "Vector UPE: " << e << endl;
+    Info << "Vector UPE: " << e << endl;
+    Info << "Vector UPE comps: " << e.x()  << ", " << e.y() << ", " << e.z() << ", " << e.p() << ", " << e.e() << endl;
+    Info << "Vector UPE flat: " << e_flat << endl << endl;
 
-    // Info << "Accessing the Energy term (at index 2 not 5): " << e.get<0>().y() << endl << endl;
-
-    Info << "List of scalars: " << l << endl;
-
-    // Info << "Vector Gen: " << f << endl;
+    //Info << "Vector UPEX: " << f << endl;
+    //Info << "List of scalars: " << l << endl;
+    //Info << "Vector UPEX comps: " << f.x()  << ", " << f.y() << ", " << f.z() << ", " << f.p() << ", " << f.e() << ", " << f.c() <<endl;
+    //Info << "Vector UPEX flat: " << f_flat << endl << endl;
 
     Info << "******************************************************" << endl;
 

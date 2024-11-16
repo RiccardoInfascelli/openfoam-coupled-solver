@@ -72,46 +72,4 @@ inline auto &Foam::VectorN<Cmpt, N>::get(std::size_t Index)
     return this->v_[Index];
 }
 
-
-
-// * * * * * * * * * * * * * * * Global Operators  * * * * * * * * * * * * * //
-// questi operatori dovrebbero essere già eseguiti dal VectorSpace sottostante a VectorN
-/*
-template <class Cmpt, std::size_t N>
-inline const auto &Foam::VectorN<Args...>::operator[](std::size_t index) const
-{
-    return v_[index];
-}
-
-template <class Cmpt, std::size_t N>
-inline auto &Foam::VectorN<Cmpt, N>::operator[](std::size_t index)
-{
-    return v_[index];
-}
-
-template <class Cmpt, std::size_t N>
-inline void Foam::VectorN<Cmpt, N>::operator+=(const VectorN &rhs)
-{
-    this->v_ += rhs.v_;
-}
-
-template <class Cmpt, std::size_t N>
-inline void Foam::VectorN<Cmpt, N>::operator-=(const VectorN &rhs)
-{
-    this->v_ -= rhs.v_;
-}
-
-template <class Cmpt, std::size_t N>
-inline void Foam::VectorN<Cmpt, N>::operator*=(const scalar &rhs)
-{
-    this->v_ *= rhs;
-}
-
-template <class Cmpt, std::size_t N>
-inline void Foam::VectorN<Cmpt, N>::operator/=(const scalar &rhs)
-{
-    this->v_ /= rhs;
-}
-*/
-
 // ************************************************************************* //
