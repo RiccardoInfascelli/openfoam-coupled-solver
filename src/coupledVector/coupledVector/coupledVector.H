@@ -5,10 +5,10 @@
 #include "CoupledVector.H"
 #include "contiguous.H"
 #include "vector.H"
-
-#include "vectorUp/vectorUp.H"
-#include "vectorUpe/vectorUpe.H"
-#include "vectorUpeX/vectorUpeX.H"
+#include "VectorN.H"
+#include "vectorUp.H"
+//#include "vectorUpe.H"
+//#include "vectorUpeX.H"
 
 namespace Foam
 {

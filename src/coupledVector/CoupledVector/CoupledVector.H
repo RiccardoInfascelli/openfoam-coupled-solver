@@ -38,6 +38,7 @@ SourceFiles
 #ifndef CoupledVector_H
 #define CoupledVector_H
 
+#include "VectorSpace.H"
 #include "IOstreams.H"
 #include "scalarList.H"
 #include <tuple>
@@ -109,7 +110,7 @@ public:
         inline void operator+=(const CoupledVector &rhs);
 
         inline void operator-=(const CoupledVector &rhs);
-        
+
         // - Scalar multiplication
         inline void operator*=(const scalar &rhs);
 

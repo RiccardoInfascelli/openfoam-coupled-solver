@@ -1,36 +1,40 @@
 #ifndef vectorUp_H
 #define vectorUp_H
 
+#include "variant"
+#include "scalar.H"
+#include "vector.H"
 #include "CoupledVector.H"
-#include "vectorUpI.H"
+#include "VectorN.H"
+
+/*
+The flattenning methods will return the vectorN object that Matteo has implemented as coupledVector.
+*/
 
 namespace Foam {
-template<>
-class CoupledVector<vector, scalar>::VectorUp {
-    private:
-        std::tuple<vector, scalar> v_;
 
-    public:
-        // Constructors
-        using CoupledVector<vector, scalar>::CoupledVector;
+class VectorUp : public CoupledVector<vector, scalar>
+{
+public:
+    using CoupledVector<vector, scalar>::CoupledVector;
 
-        // * * * * * * * * * * * * * * * Access Operators  * * * * * * * * * * * * * //
+/*
+    // Access operators
+    std::variant<Foam::Vector<double>&, double&> operator[](const direction i);
+    const std::variant<Foam::Vector<double>&, double&> operator[](const direction i) const;
+*/
 
-        auto& operator[](const label i);
-        const auto& operator[](const label i) const;
+    // Access methods for velocity components
+    scalar x() const;
+    scalar y() const;
+    scalar z() const;
+    scalar p() const;
 
-        // Access for velocity and pressure components
-        scalar x() const;
-        scalar y() const;
-        scalar z() const;
-        scalar p() const;
-
-        // * * * * * * * * * * * * * * * Flattening  * * * * * * * * * * * * * //
-
-        //vector field return type for Matteo's code
-
-
+    // Flatten
+    auto flatten() const;
 };
 
 } // End namespace Foam
+
+#include "vectorUpI.H"
 #endif
