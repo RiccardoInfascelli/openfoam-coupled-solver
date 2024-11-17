@@ -87,9 +87,32 @@ inline Foam::scalarList Foam::VectorUpex::c() const
 // * * * * * * * * * * * * * * * Flattening * * * * * * * * * * * * * //
 
 // flatten the CoupledVector<Foam::vector, Foam::scalar> into a VectorN<[scalar, scalar, scalar, scalar, scalar, scalarList], 6> object:
+//
+// Problem: we don't know the size of the scalarList at compile time, so we can't use a fixed-size VectorN
+// Maybe we have a maximum size for the scalarList, so we can use a VectorN<scalar, 5 + MAX_SIZE> object
+// with padding for the unused elements.
+//
 inline auto Foam::VectorUpex::flatten() const
 {
-    return VectorN<scalar, 6>(x(), y(), z(), p(), e(), c());
+    const scalarList& list = std::get<3>(v_);
+    const label totalSize = 5 + list.size(); // 3(vector) + p + e + x(scalars)
+
+    VectorN<scalar, totalSize> result(0.0); // Initialize all to zero
+
+    // Set the first 5 fixed components
+    result.get(0) = x();
+    result.get(1) = y();
+    result.get(2) = z();
+    result.get(3) = p();
+    result.get(4) = e();
+
+    // Set the species components
+    for(label i = 0; i < list.size(); i++)
+    {
+        result.get(5 + i) = list[i];
+    }
+
+    return result;
 }
 
 // ************************************************************************* //
