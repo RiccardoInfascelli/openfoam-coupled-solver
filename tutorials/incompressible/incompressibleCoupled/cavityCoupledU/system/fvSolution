@@ -25,7 +25,7 @@ solvers
     }
 
 
-    "(k|epsilon|R|nuTilda).*"
+    "(U|k|epsilon|R|nuTilda).*"
     {
         solver          smoothSolver;
         smoother        GaussSeidel;
