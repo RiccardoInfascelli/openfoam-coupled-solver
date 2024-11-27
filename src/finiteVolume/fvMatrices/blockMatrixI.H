@@ -12,7 +12,7 @@ using namespace Foam;
             << " Diag: " << coupled.diag() << endl
             << " Upper: " << coupled.upper() << endl
             << " Lower: " << coupled.lower() << endl
-            << "Symmetric: " << coupled.symmetric()<< endl;
+            << "Symmetric: " << coupled.symmetric()<< endl1;
             //Info << "source: " << coupled.source() << endl; term for nabla(u)=Source, close to 0 at the start in our case(should be always 0(?))
             //<< "internal coeffs: " << coupled.internalCoeffs() << endl;
         }

@@ -64,8 +64,14 @@ int main(int argc, char *argv[])
     // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
     Info<< "\nStarting time loop\n" << endl;
-
-    BlockMatrix<CoupledVector<vector,scalar>> TestBros(fvm::ddt(U));
+    fvVectorMatrix UEqn
+        (
+            fvm::ddt(U)
+          + fvm::div(phi, U)
+          - fvm::laplacian(nu, U)
+        );
+    
+    BlockMatrix<CoupledVector<vector>> TestBros(UEqn);
     return 0;
 }
     /*

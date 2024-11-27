@@ -1,19 +1,28 @@
+#ifndef BlockVector_H
+#define BlockVector_H
+
 #include "CoupledVector.H"
 #include "LocalBlock.H"
 #include <vector>
+#include "vector.H"
 #include "scalarField.H"
+#include "fvMatrix.H"
 
-template <class T>
-class BlockMatrix
+namespace Foam
 {
-public:
-    template <class... Args>
-    BlockMatrix(const Args &... fvMat);
+    template <class T>
+    class BlockMatrix
+    {
+    public:
+        template <class... Args>
+        inline BlockMatrix(const Args&... fvMat);
 
 
-    std::vector<LocalBlock<T>> BlockList;
+        std::vector<LocalBlock<T>> BlockList;
 
+    };
+}
 
+#include "BlockMatrixI.H"
 
-
-};
+#endif
