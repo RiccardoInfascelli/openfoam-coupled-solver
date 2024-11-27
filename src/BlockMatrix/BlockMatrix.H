@@ -1,5 +1,7 @@
 #include "CoupledVector.H"
 #include "LocalBlock.H"
+#include <vector>
+#include "scalarField.H"
 
 template <class T>
 class BlockMatrix
@@ -9,7 +11,7 @@ public:
     BlockMatrix(const Args &... fvMat);
 
 
-    std::vector<LocalBlock<T>>;
+    std::vector<LocalBlock<T>> BlockList;
 
 
 

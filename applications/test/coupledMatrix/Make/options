@@ -1,0 +1,10 @@
+EXE_INC = \
+    -I$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude \
+    -I$(WM_PROJECT_DIR)/src/finiteVolume/lnInclude \
+    -I$(AEROHPC_DIR)/applications/test/coupledMatrix/lninclude
+    #Every openfoam library you need to include
+
+LIB_LIBS = \
+    -lfiniteVolume \
+    -lOpenFOAM \
+    -L$(FOAM_USER_LIBBIN) -lLduAddressing

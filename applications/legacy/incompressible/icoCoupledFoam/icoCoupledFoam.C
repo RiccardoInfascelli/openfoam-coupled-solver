@@ -44,7 +44,7 @@ Description
 #include "fvmDdt.H"
 #include "fvmDiv.H"
 #include "fvmLaplacian.H"
-#include "blockMatrix.H"
+#include "BlockMatrix.H"
 
 using namespace Foam;
 
@@ -65,21 +65,25 @@ int main(int argc, char *argv[])
 
     Info<< "\nStarting time loop\n" << endl;
 
+    BlockMatrix<CoupledVector<vector,scalar>> TestBros(fvm::ddt(U));
+    return 0;
+}
+    /*
     while (runTime.loop())
     {
         Info<< "Time = " << runTime.userTimeName() << nl << endl;
 
-        blockMatrix<vector> UEqn(
-            fvm::ddt(U)
-          + fvm::div(phi, U)
-          - fvm::laplacian(nu, U)
-        );
+        // blockMatrix<vector> UEqn(
+        //     fvm::ddt(U)
+        //   + fvm::div(phi, U)
+        //   - fvm::laplacian(nu, U)
+        // );
 
         //P is a VolScalarField which is a typename for volField<scalar>, volField = GeometricField<Type,PatchField,GeoMesh>
         Info << "p " << p.primitiveField() << endl;
         //Info << "grad(p) " << fvc::grad(p) << endl;
-        UEqn.updateMatrix(/*fvc::grad(p)*/);
-        UEqn.info();
+        //UEqn.updateMatrix(/*fvc::grad(p));
+        //UEqn.info();
         return 0;
         #include "CourantNo.H"
 
@@ -90,7 +94,7 @@ int main(int argc, char *argv[])
             fvm::ddt(U)
           + fvm::div(phi, U)
           - fvm::laplacian(nu, U)
-        );*/
+        );
 
         if (piso.momentumPredictor())
         {
@@ -151,6 +155,6 @@ int main(int argc, char *argv[])
 
     return 0;
 }
-
+*/
 
 // ************************************************************************* //

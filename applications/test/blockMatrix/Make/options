@@ -1,0 +1,13 @@
+EXE_INC = \
+    -I$(WM_PROJECT_DIR)/src/OpenFOAM/lnInclude \
+    -I$(WM_PROJECT_DIR)/src/finiteVolume/lnInclude \
+    -I$(WM_PROJECT_DIR)/src/meshTools/lnInclude \
+    -I$(AEROHPC_DIR)/src/coupledVector/lnInclude \
+    -I$(AEROHPC_DIR)/src/BlockMatrix/lnInclude
+
+LIB_LIBS = \
+    -lfiniteVolume \
+    -lOpenFOAM \
+    -lmeshTools \
+    -L $(FOAM_USER_LIBBIN) -lcoupledVector \
+    -L $(FOAM_USER_LIBBIN) -lBlockMatrix

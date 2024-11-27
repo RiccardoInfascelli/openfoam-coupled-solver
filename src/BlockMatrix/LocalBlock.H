@@ -5,6 +5,6 @@ class LocalBlock
 {
 public:
 
-    T::nComponents;
+    //T::nComponents;
 
 };
