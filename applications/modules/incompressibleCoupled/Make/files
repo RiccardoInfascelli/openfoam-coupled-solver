@@ -1,0 +1,4 @@
+correctPressure.C
+incompressibleCoupled.C
+
+LIB = $(FOAM_USER_LIBBIN)/libincompressibleCoupled
