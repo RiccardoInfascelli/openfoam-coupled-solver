@@ -1,9 +1,15 @@
+#include "BlockMatrix.H"
 
 template<class T>
 template<class... Args>
 inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat)
 {
     int diag_size = ((fvMat.ref().diag().size()), ...);
+
+    auto ownerStartAddr2 = ((fvMat.ref().lduAddr().ownerStartAddr()), ...);
+    countElem(ownerStartAddr2);
+    Info << ownerStartAddr2 << endl;
+
     Info << diag_size << endl;
     for (int i = 0; i < diag_size; i++)
     {
@@ -26,7 +32,7 @@ inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat)
     }
 
     int upper_size = ((fvMat.ref().upper().size()), ...);
-    Info << upper_size << endl;
+    Info << upper_size<< endl;
     for (int i = 0; i < upper_size; i++)
     {
         scalarField upper_loc;
@@ -42,6 +48,14 @@ inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat)
     printLowerBlockList();
     printUpperBlockList();
 
+
+    fillGlobalDiag();
+    Info << "Global Diag" << endl;
+    Info << "----------------" << endl;
+    Info << GlobalDiag << endl;
+    fillGlobalUpper();
+
+    
 }
 
 template<class T>
@@ -83,4 +97,55 @@ inline void Foam::BlockMatrix<T>::printUpperBlockList()
     }
 }
 
+template <class T>
+inline void Foam::BlockMatrix<T>::fillGlobalDiag()
+{
+    for (auto i : DiagBlockList)
+    {
+        for (auto j : i.diag)
+        {
+            GlobalDiag.append(j);
+        }
+    }
+} 
 
+template <class T>
+inline void Foam::BlockMatrix<T>::fillGlobalUpper()
+{
+    int offset = 0;
+    List<int> ElemCount{2,1,1,0};
+    for (int k = 0; k < ElemCount.size(); k++)
+    {
+        for (int i = 0; i < T::size; i++)
+        {
+            for (int j = 0; j < ElemCount[k]; j++)
+            {
+                GlobalUpper.append(UpperBlockList[offset + j].diag[i]);
+                GlobalLower.append(LowerBlockList[offset + j].diag[i]);
+            }
+        }
+        offset += ElemCount[k];
+    }
+
+    Info << "Global Upper" << endl;
+    Info << "----------------" << endl;
+    Info << GlobalUpper << endl;
+
+    Info << "Global Lower" << endl;
+    Info << "----------------" << endl;
+    Info << GlobalLower << endl;
+}
+
+template <class T>
+inline void Foam::BlockMatrix<T>::countElem(labelUList &ownerStartAddr)
+{
+    Foam::List<int> countelem(ownerStartAddr.size() - 1);
+
+    for (int i = 0; i < ownerStartAddr.size() - 1; i++)
+    {
+        countelem[i] = ownerStartAddr[i + 1] - ownerStartAddr[i];
+    }
+
+    Info << "Number of: " << endl;
+    Info << countelem << endl;
+}

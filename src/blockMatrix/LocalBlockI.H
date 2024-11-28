@@ -1,4 +1,12 @@
 template<class T>
+inline LocalBlock<T>::LocalBlock() 
+: 
+    diag(T::size), lower(T::size), upper(T::size)
+{
+}
+
+
+template<class T>
 inline void LocalBlock<T>::insertDiagElem(const scalarField & diag)
 {
     this->diag = diag;

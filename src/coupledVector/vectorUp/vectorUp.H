@@ -14,6 +14,7 @@ class VectorUp : public CoupledVector<vector, scalar>
 public:
     using CoupledVector<vector, scalar>::CoupledVector;
 
+    static constexpr int size = 4;
 /*
     // Access operators
     std::variant<Foam::Vector<double>&, double&> operator[](const direction i);
