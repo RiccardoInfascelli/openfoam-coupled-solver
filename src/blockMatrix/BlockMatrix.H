@@ -31,18 +31,13 @@ public:
     labelUList ownerStartAddr;
 
     // number of elements in each row/col
-    labelUList ElemCount;
+    std::vector<label> ElemCount;
 
     // - Construct from a list of components
     template <class... Args>
     inline BlockMatrix(const Args&... fvMat);
 
-
-    inline void countElem(labelUList &ownerStartAddr);
-    
-
-    inline void fillGlobalDiag();
-    inline void fillGlobalLU();
+    inline void insertUpperElem(tmp<Foam::fvMatrix<T>> &fvMat);
 
     // - Print methods
     inline void printDiagBlockList();
@@ -59,6 +54,12 @@ private:
 
     template <class... Args>
     inline void fillUpperBlockList(const Args&... fvMat);
+
+    inline void countElem(labelUList &ownerStartAddr);
+
+    inline void fillGlobalDiag();
+
+    inline void fillGlobalLU();
 
 };
 

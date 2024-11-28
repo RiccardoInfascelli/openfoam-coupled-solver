@@ -2,8 +2,12 @@
 
 template<class T>
 template<class... Args>
-inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat)
+inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat) 
+:
+    ownerStartAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().ownerStartAddr()}
 {
+    countElem(ownerStartAddr);
+
     // Fill the LocalBlock objects
     fillDiagBlockList(fvMat...);
     fillLowerBlockList(fvMat...);
@@ -77,13 +81,15 @@ inline void Foam::BlockMatrix<T>::fillGlobalDiag()
             GlobalDiag.append(j);
         }
     }
+    Info << "Global Diag" << endl;
+    Info << "----------------" << endl;
+    Info << GlobalDiag << endl;
 } 
 
 template <class T>
 inline void Foam::BlockMatrix<T>::fillGlobalLU()
 {
     int offset = 0;
-    List<int> ElemCount{2,1,1,0};
     for (int k = 0; k < ElemCount.size(); k++)
     {
         for (int i = 0; i < T::size; i++)
@@ -109,20 +115,22 @@ inline void Foam::BlockMatrix<T>::fillGlobalLU()
 template <class T>
 inline void Foam::BlockMatrix<T>::countElem(labelUList &ownerStartAddr)
 {
-    Foam::List<int> countelem(ownerStartAddr.size() - 1);
-
+    Info << "Owner Start Address" << endl;
+    Info << "----------------" << endl;
+    Info << ownerStartAddr<< endl;
+    ElemCount.resize(ownerStartAddr.size() - 1);
+    
     for (int i = 0; i < ownerStartAddr.size() - 1; i++)
     {
-        countelem[i] = ownerStartAddr[i + 1] - ownerStartAddr[i];
+        ElemCount[i] = ownerStartAddr[i + 1] - ownerStartAddr[i];
     }
 
-    //Info << "Number of: " << endl;
-    //Info << countelem << endl;
+    Info << "Elem Count" << endl;
+    for (auto i : ElemCount)
+    {
+        Info << i << " " << endl;
+    }
 }
-
-
-
-
 
 template<class T>
 inline void Foam::BlockMatrix<T>::printDiagBlockList()
@@ -161,4 +169,10 @@ inline void Foam::BlockMatrix<T>::printUpperBlockList()
         Info << endl;
         Info << endl;
     }
+}
+
+template<class T>
+inline void Foam::BlockMatrix<T>::insertUpperElem(tmp<Foam::fvMatrix<T>> &fvMat)
+{
+    
 }
