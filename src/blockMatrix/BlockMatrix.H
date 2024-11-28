@@ -12,36 +12,56 @@
 
 namespace Foam
 {
-    template <class T>
-    class BlockMatrix
-    {
-    public:
+template <class T>
+class BlockMatrix
+{
+public:
 
-        template <class... Args>
-        inline BlockMatrix(const Args&... fvMat);
+    // - List of LocalBlock objects
+    std::vector<LocalBlock<T>> DiagBlockList;
+    std::vector<LocalBlock<T>> LowerBlockList;
+    std::vector<LocalBlock<T>> UpperBlockList;
 
-        inline void printDiagBlockList();
-        inline void printLowerBlockList();
-        inline void printUpperBlockList();
+    // - ldu addressing
+    scalarField GlobalDiag;
+    scalarField GlobalLower;
+    scalarField GlobalUpper;
+    
+    // - blocks start address 
+    labelUList ownerStartAddr;
 
-        std::vector<LocalBlock<T>> DiagBlockList;
-        std::vector<LocalBlock<T>> LowerBlockList;
-        std::vector<LocalBlock<T>> UpperBlockList;
+    // number of elements in each row/col
+    labelUList ElemCount;
+
+    // - Construct from a list of components
+    template <class... Args>
+    inline BlockMatrix(const Args&... fvMat);
 
 
-        scalarField GlobalDiag;
-        scalarField GlobalLower;
-        scalarField GlobalUpper;
+    inline void countElem(labelUList &ownerStartAddr);
+    
 
-        labelUList ownerStartAddr;
+    inline void fillGlobalDiag();
+    inline void fillGlobalLU();
 
-        inline void countElem(labelUList &ownerStartAddr);
-     
-        inline void fillGlobalDiag();
-        inline void fillGlobalLower();
-        inline void fillGlobalUpper();
+    // - Print methods
+    inline void printDiagBlockList();
+    inline void printLowerBlockList();
+    inline void printUpperBlockList();
+
+private:
+
+    template <class... Args>
+    inline void fillDiagBlockList(const Args&... fvMat);
+
+    template <class... Args>
+    inline void fillLowerBlockList(const Args&... fvMat);
+
+    template <class... Args>
+    inline void fillUpperBlockList(const Args&... fvMat);
 
 };
+
 }
 
 #include "BlockMatrixI.H"
