@@ -71,7 +71,13 @@ int main(int argc, char *argv[])
           - fvm::laplacian(nu, U)
         );
     
-    BlockMatrix<CoupledVector<vector>> TestBros(UEqn);
+    BlockMatrix<CoupledVector<vector,scalar>> TestBros
+                                                (
+                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
+                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
+                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
+                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U)
+                                                );
     return 0;
 }
     /*

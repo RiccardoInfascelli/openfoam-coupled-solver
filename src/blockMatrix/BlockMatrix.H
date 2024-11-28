@@ -1,0 +1,39 @@
+#ifndef BlockVector_H
+#define BlockVector_H
+
+#include "CoupledVector.H"
+#include "LocalBlock.H"
+#include <vector>
+#include "vector.H"
+#include "scalarField.H"
+#include "fvMatrix.H"
+
+namespace Foam
+{
+    template <class T>
+    class BlockMatrix
+    {
+    public:
+
+
+
+        template <class... Args>
+        inline BlockMatrix(const Args&... fvMat);
+
+        inline void printDiagBlockList();
+        inline void printLowerBlockList();
+        inline void printUpperBlockList();
+
+
+        std::vector<LocalBlock<T>> DiagBlockList;
+        std::vector<LocalBlock<T>> LowerBlockList;
+        std::vector<LocalBlock<T>> UpperBlockList;
+
+
+
+    };
+}
+
+#include "BlockMatrixI.H"
+
+#endif
