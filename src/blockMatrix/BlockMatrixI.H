@@ -4,8 +4,12 @@ template<class T>
 template<class... Args>
 inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat) 
 :
-    ownerStartAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().ownerStartAddr()}
+    ownerStartAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().ownerStartAddr()},
+    lowerAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().lowerAddr()},
+    upperAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().upperAddr()}
 {
+    Info << "lower mesh address " << lowerAddr << endl;
+    Info << "upper mesh address " << upperAddr << endl;
     countElem(ownerStartAddr);
 
     // Fill the LocalBlock objects
@@ -90,10 +94,31 @@ template <class T>
 inline void Foam::BlockMatrix<T>::fillGlobalLU()
 {
     int offset = 0;
-    for (int k = 0; k < ElemCount.size(); k++)
+    for (int k = 0; k < ElemCount.size() - 1; k++)
     {
+        std::vector<label> v(ElemCount[k], 1);
+        std::vector<label> w;
+        for (int h = offset; h < offset + ElemCount[k]; h++)
+        {
+            w.emplace_back(upperAddr[h]);
+        }
+
         for (int i = 0; i < T::size; i++)
         {
+            std::vector<label> tmpLower;
+            for (auto x : v)
+            {
+                tmpLower.emplace_back(x * T::size * k + i);
+            }
+            std::vector<label> tmpUpper;
+            for (auto y : w)
+            {
+                tmpUpper.emplace_back(y * T::size + i);
+            }
+
+            globalLowerAddr.insert(globalLowerAddr.end(), tmpLower.begin(), tmpLower.end());
+            globalUpperAddr.insert(globalUpperAddr.end(), tmpUpper.begin(), tmpUpper.end());
+
             for (int j = 0; j < ElemCount[k]; j++)
             {
                 GlobalUpper.append(UpperBlockList[offset + j].diag[i]);
@@ -103,6 +128,7 @@ inline void Foam::BlockMatrix<T>::fillGlobalLU()
         offset += ElemCount[k];
     }
 
+
     Info << "Global Upper" << endl;
     Info << "----------------" << endl;
     Info << GlobalUpper << endl;
@@ -110,6 +136,22 @@ inline void Foam::BlockMatrix<T>::fillGlobalLU()
     Info << "Global Lower" << endl;
     Info << "----------------" << endl;
     Info << GlobalLower << endl;
+
+    Info << "Global Lower Address" << endl;
+    Info << "----------------" << endl;
+    for (int i = 0; i < globalLowerAddr.size(); i++)
+    {
+        Info << globalLowerAddr[i] << " ";
+    }
+    Info << endl;
+
+    Info << "Global Upper Address" << endl;
+    Info << "----------------" << endl;
+    for (int i = 0; i < globalUpperAddr.size(); i++)
+    {
+        Info << globalUpperAddr[i] << " ";
+    }
+    Info << endl;
 }
 
 template <class T>

@@ -22,12 +22,16 @@ public:
     std::vector<LocalBlock<T>> LowerBlockList;
     std::vector<LocalBlock<T>> UpperBlockList;
 
-    // - ldu addressing
+    // - Global ldu addressing
+    std::vector<label> globalLowerAddr;
+    std::vector<label> globalUpperAddr;
     scalarField GlobalDiag;
     scalarField GlobalLower;
     scalarField GlobalUpper;
-    
-    // - blocks start address 
+
+    // - mesh ldu addressing
+    labelUList lowerAddr;
+    labelUList upperAddr;
     labelUList ownerStartAddr;
 
     // number of elements in each row/col
