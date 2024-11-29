@@ -45,6 +45,7 @@ Description
 #include "fvmDiv.H"
 #include "fvmLaplacian.H"
 #include "BlockMatrix.H"
+#include "vectorUp.H"
 
 using namespace Foam;
 
@@ -71,13 +72,17 @@ int main(int argc, char *argv[])
           - fvm::laplacian(nu, U)
         );
     
-    BlockMatrix<CoupledVector<vector,scalar>> TestBros
+    BlockMatrix<VectorUp> BlockM
                                                 (
                                                 fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
                                                 fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
                                                 fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
                                                 fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U)
                                                 );
+
+    BlockM.insertCoupling<vector>(fvm::div(phi, U), BlockMatrix<VectorUp>::p, BlockMatrix<VectorUp>::u);
+    BlockM.insertCoupling<vector>(fvm::ddt(U), BlockMatrix<VectorUp>::u, BlockMatrix<VectorUp>::p);
+    BlockM.printDiagBlockList();
     return 0;
 }
     /*

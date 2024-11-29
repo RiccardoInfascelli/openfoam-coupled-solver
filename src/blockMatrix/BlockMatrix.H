@@ -9,6 +9,7 @@
 #include "fvMatrix.H"
 #include "lduAddressing.H"
 #include "UList.H"
+//#include "lduMatrix.H "
 
 namespace Foam
 {
@@ -16,6 +17,8 @@ template <class T>
 class BlockMatrix
 {
 public:
+
+    enum Coupling {u, v, w, p, t};
 
     // - List of LocalBlock objects
     std::vector<LocalBlock<T>> DiagBlockList;
@@ -41,7 +44,8 @@ public:
     template <class... Args>
     inline BlockMatrix(const Args&... fvMat);
 
-    inline void insertUpperElem(tmp<Foam::fvMatrix<T>> &fvMat);
+    template <class F>
+    inline void insertCoupling(tmp<Foam::fvMatrix<F>> fvMat, Coupling a, Coupling b);
 
     // - Print methods
     inline void printDiagBlockList();

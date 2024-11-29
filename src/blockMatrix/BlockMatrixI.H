@@ -17,10 +17,6 @@ inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat)
     fillLowerBlockList(fvMat...);
     fillUpperBlockList(fvMat...);
 
-    printDiagBlockList();
-    printLowerBlockList();
-    printUpperBlockList();
-
     // Fill the global ldu 
     fillGlobalDiag();
     fillGlobalLU();
@@ -116,6 +112,7 @@ inline void Foam::BlockMatrix<T>::fillGlobalLU()
                 tmpUpper.emplace_back(y * T::size + i);
             }
 
+            // to fix data types
             globalLowerAddr.insert(globalLowerAddr.end(), tmpLower.begin(), tmpLower.end());
             globalUpperAddr.insert(globalUpperAddr.end(), tmpUpper.begin(), tmpUpper.end());
 
@@ -182,6 +179,8 @@ inline void Foam::BlockMatrix<T>::printDiagBlockList()
     for (auto i : DiagBlockList)
     {
         i.printDiag();
+        i.printUpper();
+        i.printLower();
         Info << endl;
         Info << endl;
     }
@@ -214,7 +213,65 @@ inline void Foam::BlockMatrix<T>::printUpperBlockList()
 }
 
 template<class T>
-inline void Foam::BlockMatrix<T>::insertUpperElem(tmp<Foam::fvMatrix<T>> &fvMat)
+template<class F>
+inline void Foam::BlockMatrix<T>::insertCoupling(tmp<Foam::fvMatrix<F>> fvMat, Coupling a, Coupling b)
 {
+    // filling the upper elements
+    if (a < b)
+    {
+        for (int i = 0; i < fvMat.ref().diag().size(); i++)
+        {
+            if (DiagBlockList[i].checkCoupling(a, b))
+            {
+                scalarField upper_loc;
+                for (int j = 0; j < 3; j++)
+                {
+                    upper_loc.append(/*fvMat.ref().upper([i])*/0);
+                }
+                DiagBlockList[i].insertUpperElem(upper_loc);
+            }
+            else
+            {
+                scalarField upper_loc;
+                for (int j = 0; j < 3; j++)
+                {
+                    upper_loc.append(0);
+                    DiagBlockList[i].localUpperAddr.emplace_back(b);
+                    DiagBlockList[i].localLowerAddr.emplace_back(j);
+                }
+                DiagBlockList[i].insertUpperElem(upper_loc);
+                DiagBlockList[i].couplingList.append(Pair<int>(a, b));
+            }
+        }
+
+    }
     
+    // filling the lower elements
+    else
+    {
+        for (int i = 0; i < fvMat.ref().diag().size(); i++)
+        {
+           if (DiagBlockList[i].checkCoupling(a, b))
+            {
+                scalarField lower_loc;
+                for (int j = 0; j < 3; j++)
+                {
+                    lower_loc.append(/*fvMat.ref().lower([i])*/ 0);
+                }
+                DiagBlockList[i].insertLowerElem(lower_loc);
+            }
+            else
+            {
+                scalarField lower_loc;
+                for (int j = 0; j < 3; j++)
+                {
+                    lower_loc.append(0);
+                    DiagBlockList[i].localUpperAddr.emplace_back(a);
+                    DiagBlockList[i].localLowerAddr.emplace_back(j);
+                }
+                DiagBlockList[i].insertLowerElem(lower_loc);
+                DiagBlockList[i].couplingList.append(Pair<int>(a, b));
+            }
+        }
+    }
 }
