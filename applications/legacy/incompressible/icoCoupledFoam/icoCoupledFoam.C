@@ -71,18 +71,19 @@ int main(int argc, char *argv[])
           + fvm::div(phi, U)
           - fvm::laplacian(nu, U)
         );
-    
-    BlockMatrix<VectorUp> BlockM
-                                                (
-                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
-                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
-                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U),
-                                                fvm::ddt(U) + fvm::div(phi, U) - fvm::laplacian(nu, U)
-                                                );
+    Info << "UEqn: " << UEqn.psi().size() << endl;
+    BlockMatrix<VectorUp> BlockM(UEqn, UEqn, UEqn, UEqn);
 
-    BlockM.insertCoupling<vector>(fvm::div(phi, U), BlockMatrix<VectorUp>::p, BlockMatrix<VectorUp>::u);
-    BlockM.insertCoupling<vector>(fvm::ddt(U), BlockMatrix<VectorUp>::u, BlockMatrix<VectorUp>::p);
+    BlockM.insertCoupling<vector>(fvm::div(phi, U), Coupling::u, Coupling::p);
+    BlockM.insertCoupling<vector>(fvm::ddt(U), Coupling::p, Coupling::u);
+
     BlockM.printDiagBlockList();
+    BlockM.printLowerBlockList();
+    BlockM.printUpperBlockList();
+    BlockM.printGlobalDiag();
+    BlockM.printGlobalLower();
+    BlockM.printGlobalUpper();
+    BlockM.printLduAddressing();
     return 0;
 }
     /*

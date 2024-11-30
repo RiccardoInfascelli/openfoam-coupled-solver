@@ -1,72 +1,81 @@
 #include "BlockMatrix.H"
-
 template<class T>
 template<class... Args>
 inline Foam::BlockMatrix<T>::BlockMatrix(const Args&...  fvMat) 
 :
-    ownerStartAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().ownerStartAddr()},
-    lowerAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().lowerAddr()},
-    upperAddr{std::get<0>(std::tie(fvMat...)).ref().lduAddr().upperAddr()}
+    // Initiliazes the arguments by storing the arguments in the parameter pack
+    // in a tuple and then initializing the variables with accessing first element of the tuple.
+    ownerStartAddr{std::get<0>(std::tie(fvMat...)).lduAddr().ownerStartAddr()},
+    lowerAddr{std::get<0>(std::tie(fvMat...)).lduAddr().lowerAddr()},
+    upperAddr{std::get<0>(std::tie(fvMat...)).lduAddr().upperAddr()},
+    diag_size(std::get<0>(std::tie(fvMat...)).diag().size()),
+    lower_size(std::get<0>(std::tie(fvMat...)).lower().size()),
+    upper_size(std::get<0>(std::tie(fvMat...)).upper().size())
 {
-    Info << "lower mesh address " << lowerAddr << endl;
-    Info << "upper mesh address " << upperAddr << endl;
+    Info << "lower mesh address   " << lowerAddr << endl;
+    Info << "upper mesh address   " << upperAddr << endl;
     countElem(ownerStartAddr);
+    Info << "Owner Start Address: " << ownerStartAddr <<endl;
+    Info << "Element Count: " ;
+    for (auto i : ElemCount)
+    {
+        Info << i << " ";
+    }
+    Info << endl;
 
-    // Fill the LocalBlock objects
     fillDiagBlockList(fvMat...);
     fillLowerBlockList(fvMat...);
     fillUpperBlockList(fvMat...);
 
-    // Fill the global ldu 
+    // assembly method
     fillGlobalDiag();
-    fillGlobalLU();
-
+    fillGlobalLU(); 
 }
+
 
 template <class T>
 template <class... Args>
 inline void Foam::BlockMatrix<T>::fillDiagBlockList(const Args &...fvMat)
 {
-    int diag_size = ((fvMat.ref().diag().size()), ...);
-    Info << "Diag size" << diag_size << endl;
-    for (int i = 0; i < diag_size; i++)
+    for (size_t i = 0; i < diag_size; i++)
     {
-        scalarField diag_loc;
         LocalBlock<T> newBlock;
-        ((diag_loc.append(fvMat.ref().diag()[i])), ...);
-        newBlock.insertDiagElem(diag_loc);
+        for (auto mat : {fvMat...})
+        {
+            newBlock.diag.append(mat.diag()[i]);
+        }
         DiagBlockList.emplace_back(newBlock);
     }
 }
+
 
 template <class T>
 template <class... Args>
 inline void Foam::BlockMatrix<T>::fillLowerBlockList(const Args &...fvMat)
 {
-    int lower_size = ((fvMat.ref().lower().size()), ...);
-    Info << lower_size << endl;
-    for (int i = 0; i < lower_size; i++)
+    for (size_t i = 0; i < lower_size; i++)
     {
-        scalarField lower_loc;
         LocalBlock<T> newBlock;
-        ((lower_loc.append(fvMat.ref().lower()[i])), ...);
-        newBlock.insertDiagElem(lower_loc);
+        for (auto mat : {fvMat...})
+        {
+            newBlock.diag.append(mat.lower()[i]);
+        }
         LowerBlockList.emplace_back(newBlock);
     }
 }
+
 
 template <class T>
 template <class... Args>
 inline void Foam::BlockMatrix<T>::fillUpperBlockList(const Args &...fvMat)
 {
-    int upper_size = ((fvMat.ref().upper().size()), ...);
-    Info << upper_size<< endl;
-    for (int i = 0; i < upper_size; i++)
+    for (size_t i = 0; i < upper_size; i++)
     {
-        scalarField upper_loc;
         LocalBlock<T> newBlock;
-        ((upper_loc.append(fvMat.ref().upper()[i])), ...);
-        newBlock.insertDiagElem(upper_loc);
+        for (auto mat : {fvMat...})
+        {
+            newBlock.diag.append(mat.upper()[i]);
+        }
         UpperBlockList.emplace_back(newBlock);
     }
 }
@@ -81,16 +90,13 @@ inline void Foam::BlockMatrix<T>::fillGlobalDiag()
             GlobalDiag.append(j);
         }
     }
-    Info << "Global Diag" << endl;
-    Info << "----------------" << endl;
-    Info << GlobalDiag << endl;
 } 
 
 template <class T>
 inline void Foam::BlockMatrix<T>::fillGlobalLU()
 {
     int offset = 0;
-    for (int k = 0; k < ElemCount.size() - 1; k++)
+    for (size_t k = 0; k < ElemCount.size() - 1; k++)
     {
         std::vector<label> v(ElemCount[k], 1);
         std::vector<label> w;
@@ -124,52 +130,57 @@ inline void Foam::BlockMatrix<T>::fillGlobalLU()
         }
         offset += ElemCount[k];
     }
-
-
-    Info << "Global Upper" << endl;
-    Info << "----------------" << endl;
-    Info << GlobalUpper << endl;
-
-    Info << "Global Lower" << endl;
-    Info << "----------------" << endl;
-    Info << GlobalLower << endl;
-
-    Info << "Global Lower Address" << endl;
-    Info << "----------------" << endl;
-    for (int i = 0; i < globalLowerAddr.size(); i++)
-    {
-        Info << globalLowerAddr[i] << " ";
-    }
-    Info << endl;
-
-    Info << "Global Upper Address" << endl;
-    Info << "----------------" << endl;
-    for (int i = 0; i < globalUpperAddr.size(); i++)
-    {
-        Info << globalUpperAddr[i] << " ";
-    }
-    Info << endl;
 }
 
 template <class T>
 inline void Foam::BlockMatrix<T>::countElem(labelUList &ownerStartAddr)
 {
-    Info << "Owner Start Address" << endl;
-    Info << "----------------" << endl;
-    Info << ownerStartAddr<< endl;
     ElemCount.resize(ownerStartAddr.size() - 1);
     
-    for (int i = 0; i < ownerStartAddr.size() - 1; i++)
+    for (auto i = 0; i < ownerStartAddr.size() - 1; i++)
     {
         ElemCount[i] = ownerStartAddr[i + 1] - ownerStartAddr[i];
     }
-
-    Info << "Elem Count" << endl;
-    for (auto i : ElemCount)
-    {
-        Info << i << " " << endl;
-    }
 }
+
+
+template <class T>
+template <class F>
+inline void Foam::BlockMatrix<T>::insertCoupling
+(
+    tmp<Foam::fvMatrix<F>> fvMat, 
+    Coupling a, 
+    Coupling b
+)
+{
+    auto processBlockList = [&](auto &blockList, bool isUpper)
+    {
+        for (auto &block : blockList)
+        {
+            bool coupling = block.checkCoupling(a, b);
+            for (int j = 0; j < 3; ++j)
+            {
+                if (isUpper)
+                    block.upper.append(0);
+                else
+                    block.lower.append(0);
+
+                if (!coupling)
+                {
+                    block.localUpperAddr.emplace_back(isUpper ? b : a);
+                    block.localLowerAddr.emplace_back(j);
+
+                    block.couplingList.append(Pair<int>(a, b));
+                }
+            }
+        }
+    };
+
+    processBlockList(DiagBlockList, a < b);
+    processBlockList(LowerBlockList, a < b);
+    processBlockList(UpperBlockList, a < b);
+}
+
 
 template<class T>
 inline void Foam::BlockMatrix<T>::printDiagBlockList()
@@ -194,6 +205,8 @@ inline void Foam::BlockMatrix<T>::printLowerBlockList()
     for (auto i : LowerBlockList)
     {
         i.printDiag();
+        i.printUpper();
+        i.printLower();
         Info << endl;
         Info << endl;
     }
@@ -207,71 +220,70 @@ inline void Foam::BlockMatrix<T>::printUpperBlockList()
     for (auto i : UpperBlockList)
     {
         i.printDiag();
+        i.printUpper();
+        i.printLower();
         Info << endl;
         Info << endl;
     }
 }
-
-template<class T>
-template<class F>
-inline void Foam::BlockMatrix<T>::insertCoupling(tmp<Foam::fvMatrix<F>> fvMat, Coupling a, Coupling b)
+template <class T>
+inline void Foam::BlockMatrix<T>::printGlobalDiag()
 {
-    // filling the upper elements
-    if (a < b)
+    Info << "Global Diagonal" << endl;
+    Info << "----------------" << endl;
+    for (auto i : GlobalDiag)
     {
-        for (int i = 0; i < fvMat.ref().diag().size(); i++)
-        {
-            if (DiagBlockList[i].checkCoupling(a, b))
-            {
-                scalarField upper_loc;
-                for (int j = 0; j < 3; j++)
-                {
-                    upper_loc.append(/*fvMat.ref().upper([i])*/0);
-                }
-                DiagBlockList[i].insertUpperElem(upper_loc);
-            }
-            else
-            {
-                scalarField upper_loc;
-                for (int j = 0; j < 3; j++)
-                {
-                    upper_loc.append(0);
-                    DiagBlockList[i].localUpperAddr.emplace_back(b);
-                    DiagBlockList[i].localLowerAddr.emplace_back(j);
-                }
-                DiagBlockList[i].insertUpperElem(upper_loc);
-                DiagBlockList[i].couplingList.append(Pair<int>(a, b));
-            }
-        }
-
+        Info << i << " ";
     }
-    
-    // filling the lower elements
-    else
-    {
-        for (int i = 0; i < fvMat.ref().diag().size(); i++)
-        {
-           if (DiagBlockList[i].checkCoupling(a, b))
-            {
-                scalarField lower_loc;
-                for (int j = 0; j < 3; j++)
-                {
-                    lower_loc.append(/*fvMat.ref().lower([i])*/ 0);
-                }
-                DiagBlockList[i].insertLowerElem(lower_loc);
-            }
-            else
-            {
-                scalarField lower_loc;
-                for (int j = 0; j < 3; j++)
-                {
-                    lower_loc.append(0);
-                    DiagBlockList[i].localUpperAddr.emplace_back(a);
-                    DiagBlockList[i].localLowerAddr.emplace_back(j);
-                }
-                DiagBlockList[i].insertLowerElem(lower_loc);
-                DiagBlockList[i].couplingList.append(Pair<int>(a, b));
-            }
-        }
-    }
+    Info << endl;
+    Info << endl;
 }
+
+template <class T>
+inline void Foam::BlockMatrix<T>::printGlobalLower()
+{
+    Info << "Global Lower" << endl;
+    Info << "----------------" << endl;
+    for (auto i : GlobalLower)
+    {
+        Info << i << " ";
+    }
+    Info << endl;
+    Info << endl;
+}
+
+template <class T>
+inline void Foam::BlockMatrix<T>::printGlobalUpper()
+{
+    Info << "Global Upper" << endl;
+    Info << "----------------" << endl;
+    for (auto i : GlobalUpper)
+    {
+        Info << i << " ";
+    }
+    Info << endl;
+    Info << endl;
+}
+
+template <class T>
+inline void Foam::BlockMatrix<T>::printLduAddressing()
+{
+    Info << "Global Lower Addressing" << endl;
+    Info << "----------------" << endl;
+    for (auto i : globalLowerAddr)
+    {
+        Info << i << " ";
+    }
+    Info << endl;
+    Info << endl;
+
+    Info << "Global Upper Addressing" << endl;
+    Info << "----------------" << endl;
+    for (auto i : globalUpperAddr)
+    {
+        Info << i << " ";
+    }
+    Info << endl;
+    Info << endl;
+}
+

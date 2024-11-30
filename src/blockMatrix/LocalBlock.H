@@ -16,6 +16,8 @@ class LocalBlock
 public:
 
     const int size = T::size;
+    
+    // - Local LDU addressing
     scalarField diag;
     scalarField lower;
     scalarField upper;
@@ -24,12 +26,10 @@ public:
 
     List<Pair<int>> couplingList;
 
+    // - Default constructor
     inline LocalBlock();
 
-    inline void insertDiagElem(const scalarField & diag);
-    inline void insertLowerElem(const scalarField & lower);
-    inline void insertUpperElem(const scalarField & upper);
-
+    // - Check if the coupling between the fields is already present.
     inline bool checkCoupling(int a, int b) const;
 
     inline void printDiag() const;

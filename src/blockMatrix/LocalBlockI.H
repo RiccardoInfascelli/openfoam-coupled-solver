@@ -1,28 +1,7 @@
 #include "LocalBlock.H"
 template<class T>
 inline LocalBlock<T>::LocalBlock() 
-: 
-    diag(T::size), lower(T::size), upper(T::size)
 {
-}
-
-
-template<class T>
-inline void LocalBlock<T>::insertDiagElem(const scalarField & diag)
-{
-    this->diag = diag;
-}
-
-template<class T>
-inline void LocalBlock<T>::insertLowerElem(const scalarField & lower)
-{
-    this->lower = lower;
-}
-
-template<class T>
-inline void LocalBlock<T>::insertUpperElem(const scalarField & upper)
-{
-    this->upper = upper;
 }
 
 template <class T>
