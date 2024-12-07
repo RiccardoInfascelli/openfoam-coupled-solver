@@ -1,3 +1,4 @@
 BlockMatrix.C
+fvImplicit.C
 
 LIB = $(FOAM_USER_LIBBIN)/libBlockMatrix

@@ -3,99 +3,79 @@
 
 #include "fvMatrix.H"
 #include "lduMatrix.H"
-#include "fvImplicit.H"
+
 #include "tmp.H"
 
 #include "scalarField.H"
 #include "UList.H"
 #include "fvTerm.H"
-#include "lduMatrix.H"
-
+#include "fvImplicit.H"
 #include <vector>
+
+using namespace Foam;
 
 class fvEquation
 {
 public:
     std::vector<fvTerm> terms;
 
-    fvEquation(fvTerm term1, fvTerm term2)
-    {
-        terms.emplace_back(term1);
-        terms.emplace_back(term2);
-    }
+    inline fvEquation(fvTerm term1, fvTerm term2);
 
-    fvEquation(const lduMatrix& lduAddr1, int Coupling1,const lduMatrix& lduAddr2, int Coupling2)
-    {
-        terms.emplace_back(fvTerm(lduAddr1, Coupling1));
-        terms.emplace_back(fvTerm(lduAddr2, Coupling2));
-    }
+    inline fvEquation(const lduMatrix& lduAddr1, int Coupling1,const lduMatrix& lduAddr2, int Coupling2);
 
-    void insertTerm(fvTerm term)
-    {
-        terms.emplace_back(term);
-    }
+    inline void insertTerm(fvTerm term);
 
-    void operator+(fvEquation eq)
-    {
-        for (auto term : eq.terms)
-        {
-            terms.emplace_back(term);
-        }
-    }
+    inline void operator+(fvEquation eq);
 
     template <class Type>
-    void operator+(const fvMatrix<Type> &fvM)
-    {
-        terms.emplace_back(fvTerm(fvM, -1));
-    }
+    inline void operator+(const fvMatrix<Type> &fvM);
 
     template <class Type>
-    void operator+(const tmp<fvMatrix<Type>>& fvM)
-    {
-        terms.emplace_back(fvTerm(fvM().ref(), -1));
-    }
+    inline void operator+(const tmp<fvMatrix<Type>>& fvM);
 
     template <class Type>
-    void operator+(const fvImplicit<Type> &fvI)
-    {
-        terms.emplace_back(fvTerm(fvI, fvI.coupling()));
-    }
+    inline void operator+(const fvImplicit<Type> &fvI);
 
     template <class Type>
-    void operator+(const tmp<fvImplicit<Type>>& fvI)
-    {
-        terms.emplace_back(fvTerm(fvI().ref(), fvI().ref().coupling()));
-    }
+    inline void operator+(const tmp<fvImplicit<Type>>& fvI);
 
-    template <class Type>
      // Non-member overloads for RHS operations.
-    friend fvEquation operator+(const fvMatrix<Type>& fvM, fvEquation eq)
-    {
-        eq.terms.emplace_back(fvTerm(fvM, -1));
-        return eq;
-    }
+    template <class Type>
+    friend fvEquation operator+(const fvMatrix<Type>& fvM, fvEquation eq);
 
     template <class Type>
-    friend fvEquation operator+(const tmp<fvMatrix<Type>>& fvM, fvEquation eq)
-    {
-        eq.terms.emplace_back(fvTerm(fvM().ref(), -1));
-        return eq;
-    }
+    friend fvEquation operator+(const tmp<fvMatrix<Type>>& fvM, fvEquation eq);
 
     template <class Type>
-    friend fvEquation operator+(const fvImplicit<Type>& fvI, fvEquation eq)
-    {
-        eq.terms.emplace_back(fvTerm(fvI, fvI.coupling()));
-        return eq;
-    }
+    friend fvEquation operator+(const fvImplicit<Type>& fvI, fvEquation eq);
 
     template <class Type>
-    friend fvEquation operator+(const tmp<fvImplicit<Type>>& fvI, fvEquation eq)
-    {
-        eq.terms.emplace_back(fvTerm(fvI().ref(), fvI().ref().coupling()));
-        return eq;
-    }
+    friend fvEquation operator+(const tmp<fvImplicit<Type>>& fvI, fvEquation eq);
 
 };
 
+
+template <class Type>
+inline fvEquation operator+(const fvMatrix<Type> &fvM, fvEquation eq)
+{
+    return fvEquation();
+}
+
+template <class Type>
+inline fvEquation operator+(const tmp<fvMatrix<Type>> &fvM, fvEquation eq)
+{
+    return fvEquation();
+}
+
+template <class Type>
+inline fvEquation operator+(const fvImplicit<Type> &fvI, fvEquation eq)
+{
+    return fvEquation();
+}
+
+
+
+#include "fvEquationI.H"
+
 #endif
+

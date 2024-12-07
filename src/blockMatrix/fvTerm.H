@@ -5,6 +5,8 @@
 #include "lduAddressing.H"
 #include "label.H"
 
+using namespace Foam;
+
 class fvTerm
 {
 public:
