@@ -1,0 +1,22 @@
+#ifndef FVTERM_H
+#define FVTERM_H
+
+#include "lduMatrix.H"
+#include "lduAddressing.H"
+#include "label.H"
+
+class fvTerm
+{
+public:
+    const lduMatrix* lduM;
+
+    int Coupling;
+
+    // Constructor to accept a pointer to lduMatrix
+    fvTerm(const lduMatrix* lduM, int Coupling) : lduM(lduM), Coupling(Coupling) {}
+
+    // Optionally, a constructor that accepts a reference to lduMatrix and stores a pointer
+    fvTerm(const lduMatrix& lduM, int Coupling) : lduM(&lduM), Coupling(Coupling) {}
+};
+
+#endif
