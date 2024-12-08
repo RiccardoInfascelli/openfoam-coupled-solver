@@ -34,7 +34,7 @@ solvers
     }
 }
 
-PIMPLE
+PISO
 {
     nCorrectors     1;
     nNonOrthogonalCorrectors 0;

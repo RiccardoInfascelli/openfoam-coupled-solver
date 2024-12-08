@@ -48,6 +48,6 @@ maxCo           1;
  
 runTimeModifiable true;
 
-libs ("libincompressibleCoupled");
+//libs ("libincompressibleCoupled");
 
 // ************************************************************************* //

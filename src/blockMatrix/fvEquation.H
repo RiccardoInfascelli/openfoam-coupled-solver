@@ -19,9 +19,22 @@ class fvEquation
 public:
     std::vector<fvTerm> terms;
 
+    inline fvEquation() = default;
+
+    inline fvEquation(const fvEquation& eq);
+
     inline fvEquation(fvTerm term1, fvTerm term2);
 
-    inline fvEquation(const lduMatrix& lduAddr1, int Coupling1,const lduMatrix& lduAddr2, int Coupling2);
+    inline fvEquation
+    (
+        const lduMatrix& lduAddr1, 
+        int Coupling1,
+        const lduMatrix& lduAddr2, 
+        int Coupling2
+    );
+
+    template <class... Args>
+    inline fvEquation(Args... args);
 
     inline void insertTerm(fvTerm term);
 
@@ -41,16 +54,34 @@ public:
 
      // Non-member overloads for RHS operations.
     template <class Type>
-    friend fvEquation operator+(const fvMatrix<Type>& fvM, fvEquation eq);
+    friend fvEquation operator+
+    (
+        const fvMatrix<Type>& fvM, 
+        fvEquation eq
+    );
 
     template <class Type>
-    friend fvEquation operator+(const tmp<fvMatrix<Type>>& fvM, fvEquation eq);
+    friend fvEquation operator+
+    (
+        const tmp<fvMatrix<Type>>& fvM, 
+        fvEquation eq
+    );
 
     template <class Type>
-    friend fvEquation operator+(const fvImplicit<Type>& fvI, fvEquation eq);
+    friend fvEquation operator+
+    (
+        const fvImplicit<Type>& fvI,
+        fvEquation eq
+    );
 
     template <class Type>
-    friend fvEquation operator+(const tmp<fvImplicit<Type>>& fvI, fvEquation eq);
+    friend fvEquation operator+
+    (
+        const tmp<fvImplicit<Type>>& fvI, 
+        fvEquation eq
+    );
+
+    inline void printEquation();
 
 };
 

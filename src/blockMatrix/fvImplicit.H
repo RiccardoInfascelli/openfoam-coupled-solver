@@ -2,8 +2,9 @@
 #define FVIMPLICIT_H
 
 #include "fvMatrix.H"
-#include "fvEquation.H"
 #include "label.H"
+#include "fvEquation.H"
+#include "vector.H"
 
 using namespace Foam;
 
@@ -15,7 +16,8 @@ class fvImplicit : public fvMatrix<Type>
 public:
 
     int Coupling;
-    int coupling() { return this->Coupling; };
+    
+    int coupling() const { return this->Coupling; };
 
     fvImplicit
     (
@@ -30,29 +32,31 @@ public:
     {
         this->Coupling = 3;
     }
-    
+
+
 };
-
-template<class type>
+/*
+template<class Type>
 fvEquation operator+
 (
-    const fvImplicit<type>& lhs, 
-    const fvMatrix<type>& rhs
-);
-template<class type>
-fvEquation operator+
-(
-    const fvMatrix<type>& lhs, 
-    const fvImplicit<type>& rhs
+    const fvImplicit<Type>& lhs, 
+    const fvMatrix<Type>& rhs
 );
 
-template<class type>
+template<class Type>
 fvEquation operator+
 (
-    const fvImplicit<type>& lhs, 
-    const fvImplicit<type>& rhs
+    const fvMatrix<Type>& lhs, 
+    const fvImplicit<Type>& rhs
 );
 
+template<class Type>
+fvEquation operator+
+(
+    const fvImplicit<Type>& lhs, 
+    const fvImplicit<Type>& rhs
+);
+*/
 
 
 #endif

@@ -44,10 +44,14 @@ Description
 #include "fvmDdt.H"
 #include "fvmDiv.H"
 #include "fvmLaplacian.H"
-#include "BlockMatrix.H"
 #include "vectorUp.H"
-
+#include "fvEquation.H"
+#include "fvImplicit.H"
+#include "fvTerm.H"
+#include "BlockMatrix.H"
+#include "plusOp.H"
 using namespace Foam;
+
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -71,6 +75,7 @@ int main(int argc, char *argv[])
           + fvm::div(phi, U)
           - fvm::laplacian(nu, U)
         );
+    /*
     Info << "UEqn: " << UEqn.psi().size() << endl;
     BlockMatrix<VectorUp> BlockM(UEqn, UEqn, UEqn, UEqn);
 
@@ -84,6 +89,18 @@ int main(int argc, char *argv[])
     BlockM.printGlobalLower();
     BlockM.printGlobalUpper();
     BlockM.printLduAddressing();
+
+    */
+   fvImplicit<vector> implcitGrad(fvm::ddt(U) + fvm::laplacian(nu, U));
+   fvEquation eqn(implcitGrad + UEqn);
+
+   BlockMatrix<vector> BlockM(implcitGrad + UEqn, UEqn + implcitGrad);
+   BlockM.assemble();
+
+
+
+
+    
     return 0;
 }
     /*

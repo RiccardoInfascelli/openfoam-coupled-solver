@@ -15,10 +15,18 @@ public:
     int Coupling;
 
     // Constructor to accept a pointer to lduMatrix
-    fvTerm(const lduMatrix* lduM, int Coupling) : lduM(lduM), Coupling(Coupling) {}
+    //fvTerm(const lduMatrix* lduM, int Coupling) : lduM(lduM), Coupling(Coupling) {}
 
-    // Optionally, a constructor that accepts a reference to lduMatrix and stores a pointer
+    // Constructor that accepts a reference to lduMatrix and stores a pointer
     fvTerm(const lduMatrix& lduM, int Coupling) : lduM(&lduM), Coupling(Coupling) {}
+
+    void printTerm()
+    {
+        Info << "Term: " << endl;
+        Info << "Coupling: " << Coupling << endl;
+        Info << "lduMatrix: " << lduM->lower()  << endl;
+        
+    }
 };
 
 #endif

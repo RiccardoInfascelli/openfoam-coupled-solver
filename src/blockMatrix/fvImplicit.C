@@ -1,6 +1,6 @@
 #include "fvEquation.H"
 #include "fvImplicit.H"
-
+/*
 template<class type>
 fvEquation operator+
 (
@@ -30,3 +30,5 @@ fvEquation operator+
 {
     return fvEquation(lhs, lhs.coupling(), rhs, rhs.coupling());
 }
+
+*/

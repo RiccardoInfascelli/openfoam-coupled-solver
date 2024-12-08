@@ -1,5 +1,8 @@
 {
     "files.associations": {
-        "VectorSpace.C": "cpp"
+        "*.H": "cpp",
+        "*.C": "cpp",
+        "VectorSpace.C": "cpp",
+        "vector": "cpp"
     }
 }
