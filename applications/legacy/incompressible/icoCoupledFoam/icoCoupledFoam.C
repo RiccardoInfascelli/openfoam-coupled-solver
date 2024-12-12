@@ -94,8 +94,8 @@ int main(int argc, char *argv[])
    fvImplicit<vector> implcitGrad(fvm::ddt(U) + fvm::laplacian(nu, U));
    fvEquation eqn(implcitGrad + UEqn);
 
-   BlockMatrix<vector> BlockM(implcitGrad + UEqn, UEqn + implcitGrad);
-   BlockM.assemble();
+    // TODO: fix + operator return type (now wrongly returns void)
+   BlockMatrix<vector> BlockM(UEqn + implcitGrad);
 
 
 

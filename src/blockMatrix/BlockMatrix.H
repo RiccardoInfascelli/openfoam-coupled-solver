@@ -1,40 +1,46 @@
 #ifndef BLOCKMATRIX_H
 #define BLOCKMATRIX_H
 
-#include "fvEquation.H"
-#include "LocalBlock.H"
+#include "VectorN.H"
+#include  "fvEquation.H"
+#include "fvMatrix.H"
+#include "fvImplicit.H"
+#include "LduMatrix.H"
 #include <vector>
-#include <memory>
 
-template <class T>
-class BlockMatrix
+using namespace Foam;
+
+template <class Type>
+class BlockMatrix : public LduMatrix<Type, scalar, scalar>
 {
 public:
 
-    std::vector<std::unique_ptr<fvEquation>> equations;
+    std::vector<label> diagBlocks;
+    std::vector<label> upperBlocks;
+    std::vector<label> lowerBlocks;
+    std::vector<label> startDiagBlock;
+    std::vector<label> startUpperBlock;
+    std::vector<label> startLowerBlock;
+    std::vector<label> nRow;
+    std::vector<label> nCol;
 
-    std::vector<LocalBlock<T>> DiagBlocks;
-    std::vector<LocalBlock<T>> LowerBlocks;
-    std::vector<LocalBlock<T>> UpperBlocks;
+    template <class... Args>
+    BlockMatrix(const Args... args);
 
-    std::vector<double> GlobalDiag;
-    std::vector<double> GlobalLower;
-    std::vector<double> GlobalUpper;
 
-    std::vector<double> lowerAddr;
-    std::vector<double> upperAddr;
-    std::vector<double> ownerStartAddr;
 
+private:
     
     template <class... Args>
-    inline BlockMatrix(Args&&... args);   
+    void fillDiagBlock(const Args... args);
 
-    inline void insertEquation(fvEquation& eq);
+    template <class... Args>
+    void fillUpperBlock(const Args... args);
 
-    inline void assemble();
+    template <class... Args>
+    void fillLowerBlock(const Args... args);
     
 };
 
 #include "BlockMatrixI.H"
-
 #endif
