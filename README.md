@@ -1,64 +1,59 @@
-# Compilation tutorial
+# OpenFOAM Coupled Solver
+
+Extension of **OpenFOAM v12** for the development of coupled PDE solvers using block matrices and LDU addressing.
+
+Team project developed by a group of 10 students for the **High Performance Scientific Computing in Aerospace** course at Politecnico di Milano.
+
+The project explores the extension of OpenFOAM's standard segregated approach toward coupled solution strategies, with particular focus on block-matrix construction, variable coupling, and compatibility with OpenFOAM's existing finite-volume infrastructure.
 
 ## Project Structure
-The repository ` aeroHPCgroupB ` is assumed to be placed in the `/home/student/OpenFOAM/` directory.
-You should have something like this:
-/home/student/OpenFOAM/aeroHPCgroupB/
-<<<<<<< HEAD
-  ├── Allwmake
-  ├── COPYING
-  ├── README
-  ├── README.org
-  ├── applications
-  ├── bin
-  ├── doc
-  ├── etc
-  ├── platforms
-  ├── run
-  ├── src
-  ├── tutorials
-  └── wmake
+
+The repository is assumed to be placed in the `/home/student/OpenFOAM/` directory:
+
+```text
+/home/student/OpenFOAM/openfoam-coupled-solver/
+├── Allwmake
+├── COPYING
+├── README
+├── README.org
+├── applications
+├── bin
+├── doc
+├── etc
+├── platforms
+├── run
+├── src
+├── tutorials
+└── wmake
+```
 
 ## Where to create new files
-New files should be written in subdirectories in the ` src/` directory and have their own Make directory.
-See `src/test` for an example. 
-For each new directory in `src`, the Allwmake in ` src` should include (for test directory example)
 
-` wmake $targetType test`
-=======
-- ├── Allwmake
-- ├── COPYING
-- ├── README
-- ├── README.org
-- ├── applications
-- ├── bin
-- ├── doc
-- ├── etc
-- ├── platfworms
-- ├── run
-- ├── src
-- ├── tutorials
-- └── wmake
+New libraries should be written in subdirectories called `libName` inside the `src/` directory and should contain their own `Make` directory.
 
-## Where to create new files
-New libraries should be written in subdirectories called `libName` in the `src/` directory and have their own Make directory.
-The Make directory should contain a `Make/files` file that lists all the files that need to be compiled and a `Make/options` file that contains the compilation flags.
-See `src/test` for an example.
-See `src/Readme.md` for a more complex explaination.
+The `Make` directory should contain:
 
-For each new directory in `src`, the Allwmake in ` src` should include:
+- `Make/files`, listing the files to compile;
+- `Make/options`, containing the required compilation flags.
 
-`wmake $targetType <libName>`
->>>>>>> master
+See `src/test` for an example and `src/Readme.md` for additional details.
+
+For each new directory in `src`, the `Allwmake` file should include:
+
+```console
+wmake $targetType <libName>
+```
 
 ## How to compile
-In the main repo folder run:
+
+From the main repository directory:
+
 ```console
 ./Allwmake
 ```
-<<<<<<< HEAD
-=======
-if it gives an error "Permission Denied":
+
+If a `Permission Denied` error occurs:
+
 ```console
 chmod +x Allwmake
 cd src
@@ -66,42 +61,40 @@ chmod +x Allwmake
 cd ..
 ./Allwmake
 ```
->>>>>>> master
 
+## Development Notes
 
+Relevant modifications to OpenFOAM include:
 
-# Notes:
+```text
+$FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C
+```
 
-in $FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C:87
+with the coupled-solver interface:
 
-        return solveCoupled(solverControls);
-        
+```cpp
+return solveCoupled(solverControls);
 
-<Type> : scalar, vector
- 
- SolverPerformance<Type> solveCoupled(const dictionary&);
- 
- 
--------------- 
- 
-In $FOAM_SRC/finiteVolume/fvMatrices/fvMatrix/fvMatrixSolve.C:237
- 
-     LduMatrix<Type, scalar, scalar> coupledMatrix(psi.mesh());
+SolverPerformance<Type> solveCoupled(const dictionary&);
+```
 
+and the construction of a coupled LDU matrix:
 
----------------
+```cpp
+LduMatrix<Type, scalar, scalar> coupledMatrix(psi.mesh());
+```
 
-TODO:
+Several implementation strategies are preserved in separate branches of this repository, including approaches based on custom block addressing and different `BlockMatrix` implementations.
 
-1) MATRIX ASSEMBLY for pU ---> library
+## Individual Report
 
-2) IMPLICIT pressure gradient -> library
+My individual report on the project is available [here](report/openfoam_coupled_solver_report.pdf).
 
-3) coupled solution ---> solver level
+## Future Work
 
-4) tutorial test case: incompressible, laminar cavity case.
-
-
-
+1. Complete matrix assembly for coupled pressure-velocity systems.
+2. Implement implicit pressure-gradient coupling.
+3. Integrate the coupled solution strategy at solver level.
+4. Validate the implementation on an incompressible laminar cavity test case.
 
 
